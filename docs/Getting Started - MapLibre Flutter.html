@@ -1,0 +1,2779 @@
+<!DOCTYPE html>
+<html lang="en" class="js-focus-visible js" data-platform="Linux x86_64" data-js-focus-visible=""><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Flutter plugin for MapLibre: vector maps, offline regions and GPU rendering on Android, iOS and web.">
+      
+      
+      
+        
+      
+      
+      
+      
+      
+        
+      
+      
+        
+      
+      
+      <link rel="icon" href="Getting%20Started%20-%20MapLibre%20Flutter_files/icon.png">
+      <meta name="generator" content="zensical-0.1.3">
+    
+    
+  
+    
+  
+
+    
+      
+        
+      
+      <link rel="stylesheet" href="Getting%20Started%20-%20MapLibre%20Flutter_files/main.0006804e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="Getting%20Started%20-%20MapLibre%20Flutter_files/palette.813d4b3f.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+        <link rel="stylesheet" href="Getting%20Started%20-%20MapLibre%20Flutter_files/css.css">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="Getting%20Started%20-%20MapLibre%20Flutter_files/extra.css">
+    
+    
+    
+      
+
+    
+    
+  <meta name="theme-color" content="#0f1a2c"><meta name="color-scheme" content="dark"><link rel="canonical" href="https://maplibre.org/flutter-maplibre-gl/getting-started/"><link rel="prev" href="https://maplibre.org/flutter-maplibre-gl/"><link rel="next" href="https://maplibre.org/flutter-maplibre-gl/migration/"><title>Getting Started - MapLibre Flutter</title><script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom" data-md-color-media="(prefers-color-scheme: dark)">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://maplibre.org/flutter-maplibre-gl/" title="MapLibre Flutter" class="md-header__button md-logo" aria-label="MapLibre Flutter" data-md-component="logo">
+      
+  <img src="Getting%20Started%20-%20MapLibre%20Flutter_files/icon.png" alt="MapLibre Flutter">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MapLibre Flutter
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Getting Started
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/maplibre/flutter-maplibre-gl" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"></path></svg>
+  </div>
+  <div class="md-source__repository md-source__repository--active">
+    GitHub
+  <ul class="md-source__facts"><li class="md-source__fact md-source__fact--version">v0.28.1</li><li class="md-source__fact md-source__fact--stars">387</li><li class="md-source__fact md-source__fact--forks">239</li></ul></div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list" style="--md-tabs-start-opacity: 1; --md-tabs-end-opacity: 1;">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/" class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/" class="md-tabs__link">
+          
+  
+  Docs
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="https://maplibre.org/flutter-maplibre-gl/compare/" class="md-tabs__link">
+          
+  
+  Compare
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/api/" class="md-tabs__link">
+        
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" style="top: 112px;">
+                <div class="md-sidebar__scrollwrap" style="height: 762px;">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://maplibre.org/flutter-maplibre-gl/" title="MapLibre Flutter" class="md-nav__button md-logo" aria-label="MapLibre Flutter" data-md-component="logo">
+      
+  <img src="Getting%20Started%20-%20MapLibre%20Flutter_files/icon.png" alt="MapLibre Flutter">
+
+    </a>
+    MapLibre Flutter
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/maplibre/flutter-maplibre-gl" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked="checked">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docs
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Docs
+
+            </label>
+            <ul class="md-nav__list">
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#add-the-dependency" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Add the dependency
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#android" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Android
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#ios" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        iOS
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="iOS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#swift-package-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Swift Package Manager
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#web" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Web
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#basic-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Basic Usage
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#web-advanced-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Web: advanced setup
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Web: advanced setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Requirements
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#content-security-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Content-Security-Policy
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#self-hosting-maplibre-gl-js" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Self-hosting MapLibre GL JS
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#calling-maplibre-gl-js-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Calling MapLibre GL JS yourself
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#pmtiles-on-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        PMTiles on web
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#minimum-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Minimum versions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Migration Guide
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="https://maplibre.org/flutter-maplibre-gl/concepts/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Concepts
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Concepts
+
+            </label>
+            <ul class="md-nav__list">
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/concepts/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architecture
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/concepts/annotations-vs-layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Annotations vs Style Layers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/concepts/geojson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Working with GeoJSON
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/concepts/styles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Map Styles
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/concepts/errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Errors
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="https://maplibre.org/flutter-maplibre-gl/camera/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Camera
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4" id="__nav_2_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Camera
+
+            </label>
+            <ul class="md-nav__list">
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/camera/camera-controls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Camera Controls
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/camera/camera-bounds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Camera Bounds
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="https://maplibre.org/flutter-maplibre-gl/annotations/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Annotations
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5" id="__nav_2_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Annotations
+
+            </label>
+            <ul class="md-nav__list">
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/annotations/markers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Adding Annotations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/annotations/animated/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Animated
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/annotations/draggable/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Draggable
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="https://maplibre.org/flutter-maplibre-gl/layers/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Layers &amp; Sources
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_6" id="__nav_2_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Layers &amp; Sources
+
+            </label>
+            <ul class="md-nav__list">
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/layers/geojson-source/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GeoJSON Source
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/layers/symbol-layer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Symbol Layer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/layers/circle-layer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Circle Layer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/layers/fill-layer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fill Layer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/layers/line-layer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Line Layer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/layers/heatmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Heatmap
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/layers/color-relief/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Color Relief
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/layers/background/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Background
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/layers/cluster/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cluster
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/layers/various-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Various Sources
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="https://maplibre.org/flutter-maplibre-gl/advanced/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Advanced
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_7" id="__nav_2_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Advanced
+
+            </label>
+            <ul class="md-nav__list">
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/advanced/expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data-Driven Expressions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/advanced/globe-terrain-sky/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Globe, Terrain and Sky
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/advanced/pmtiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PMTiles
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/advanced/mbtiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  MBTiles
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/advanced/offline-regions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Offline Regions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/advanced/map-language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Map Language
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/advanced/snapshot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Snapshot
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/advanced/feature-state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Feature State
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/advanced/user-location/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  User Location
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/advanced/performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Startup &amp; Performance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="https://maplibre.org/flutter-maplibre-gl/compare/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compare
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Compare
+
+            </label>
+            <ul class="md-nav__list">
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/compare/why-maplibre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Why MapLibre GL
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/compare/feature-matrix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Feature Matrix
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API Reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" style="top: 112px;">
+                <div class="md-sidebar__scrollwrap" style="height: 762px;">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#add-the-dependency" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Add the dependency
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#android" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Android
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#ios" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        iOS
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="iOS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#swift-package-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Swift Package Manager
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#web" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Web
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#basic-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Basic Usage
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#web-advanced-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Web: advanced setup
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Web: advanced setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Requirements
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#content-security-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Content-Security-Policy
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#self-hosting-maplibre-gl-js" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Self-hosting MapLibre GL JS
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#calling-maplibre-gl-js-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Calling MapLibre GL JS yourself
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#pmtiles-on-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        PMTiles on web
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#minimum-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Minimum versions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation">
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="https://maplibre.org/flutter-maplibre-gl/" class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Docs
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+    <a href="https://github.com/maplibre/flutter-maplibre-gl/edit/main/website/docs/getting-started.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
+    </a>
+  
+  
+
+
+<h1 id="getting-started">Getting Started</h1>
+<p>Add <code>maplibre_gl</code> to a Flutter app and get a map on screen. Android and iOS need
+one platform file each; web needs nothing to start. Later sections cover the web
+setups that need more: a Content-Security-Policy, a self-hosted copy of the
+library, or your own JS interop.</p>
+<h2 id="add-the-dependency">Add the dependency</h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2" style="--md-indicator-x: 0px; --md-indicator-width: 108px;"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels tabbed-labels--linked"><label for="__tabbed_1_1"><a href="#__tabbed_1_1" tabindex="-1">Run command</a></label><label for="__tabbed_1_2"><a href="#__tabbed_1_2" tabindex="-1">Edit pubspec.yaml</a></label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Add <code>maplibre_gl</code> to your project by running this command:</p>
+<div class="highlight"><pre id="__code_35"><span></span><nav class="md-code__nav"><button class="md-code__button" title="Copy to clipboard" data-clipboard-target="#__code_35 &gt; code" data-md-type="copy"></button></nav><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-0-1"></a>flutter<span class="w"> </span>pub<span class="w"> </span>add<span class="w"> </span>maplibre_gl
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>Alternatively, add it directly as a dependency in your <code>pubspec.yaml</code> file:</p>
+<div class="highlight"><span class="filename">pubspec.yaml</span><pre id="__code_36"><span></span><nav class="md-code__nav"><button class="md-code__button" title="Copy to clipboard" data-clipboard-target="#__code_36 &gt; code" data-md-type="copy"></button></nav><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-1-1"></a><span class="nt">dependencies</span><span class="p">:</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-1-2"></a><span class="w">  </span><span class="nt">maplibre_gl</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">^0.28.1</span>
+</code></pre></div>
+<p>Then run <code>flutter pub get</code> to install the package.</p>
+</div>
+</div>
+<div class="tabbed-control tabbed-control--prev" hidden=""><button class="tabbed-button" tabindex="-1" aria-hidden="true"></button></div><div class="tabbed-control tabbed-control--next" hidden=""><button class="tabbed-button" tabindex="-1" aria-hidden="true"></button></div></div>
+<details class="info">
+<summary>Using the development version</summary>
+<p>To get the latest features and fixes before they are published, depend on
+the package directly from GitHub.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The development version is not considered stable and shouldn't be used
+in production.</p>
+</div>
+<p>Use it as a normal dependency, or temporarily override it under
+<code>dependency_overrides:</code>:</p>
+<div class="highlight"><span class="filename">pubspec.yaml</span><pre id="__code_37"><span></span><nav class="md-code__nav"><button class="md-code__button" title="Copy to clipboard" data-clipboard-target="#__code_37 &gt; code" data-md-type="copy"></button></nav><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-2-1"></a><span class="nt">dependencies</span><span class="p">:</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-2-2"></a><span class="w">  </span><span class="nt">maplibre_gl</span><span class="p">:</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-2-3"></a><span class="w">    </span><span class="nt">git</span><span class="p">:</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-2-4"></a><span class="w">      </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/maplibre/flutter-maplibre-gl</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-2-5"></a><span class="w">      </span><span class="nt">ref</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">main</span><span class="w"> </span><span class="c1"># or a specific commit hash</span>
+</code></pre></div>
+</details>
+<h2 id="android">Android</h2>
+<p>If you want to show the user's location on the map, add location permissions to the application manifest:</p>
+<div class="highlight"><span class="filename">android/app/src/main/AndroidManifest.xml</span><pre id="__code_38"><span></span><nav class="md-code__nav"><button class="md-code__button" title="Copy to clipboard" data-clipboard-target="#__code_38 &gt; code" data-md-type="copy"></button></nav><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-3-1"></a><span class="nt">&lt;manifest&gt;</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-3-2"></a><span class="w">  </span><span class="cm">&lt;!-- Always include this permission --&gt;</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-3-3"></a><span class="hll"><span class="w">  </span><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.ACCESS_COARSE_LOCATION"</span><span class="nt">/&gt;</span>
+</span><a id="__codelineno-3-4" name="__codelineno-3-4" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-3-4"></a><span class="w">  </span><span class="cm">&lt;!-- Include only if your app benefits from precise location access --&gt;</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-3-5"></a><span class="hll"><span class="w">  </span><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.ACCESS_FINE_LOCATION"</span><span class="nt">/&gt;</span>
+</span><a id="__codelineno-3-6" name="__codelineno-3-6" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-3-6"></a><span class="nt">&lt;/manifest&gt;</span>
+</code></pre></div>
+<p>For F-Droid and other builds without Google Play Services, set <code>maplibre_gl.playServicesLocation=false</code> in <code>android/gradle.properties</code>, as shown in <a href="https://maplibre.org/flutter-maplibre-gl/advanced/user-location/#building-without-google-play-services">User Location</a>.</p>
+<p>The map renders with OpenGL ES. To use Vulkan, set <code>maplibre_gl.renderer</code> in the same file, as shown in <a href="https://maplibre.org/flutter-maplibre-gl/advanced/performance/#rendering-backend-android">Rendering backend</a>.</p>
+<h2 id="ios">iOS</h2>
+<p>Add a location usage description to your <code>Info.plist</code>:</p>
+<div class="highlight"><span class="filename">ios/Runner/Info.plist</span><pre id="__code_39"><span></span><nav class="md-code__nav"><button class="md-code__button" title="Copy to clipboard" data-clipboard-target="#__code_39 &gt; code" data-md-type="copy"></button></nav><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-4-1"></a><span class="nt">&lt;key&gt;</span>NSLocationWhenInUseUsageDescription<span class="nt">&lt;/key&gt;</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-4-2"></a><span class="nt">&lt;string&gt;</span>Show<span class="w"> </span>your<span class="w"> </span>location<span class="w"> </span>on<span class="w"> </span>the<span class="w"> </span>map<span class="nt">&lt;/string&gt;</span>
+</code></pre></div>
+<h3 id="swift-package-manager">Swift Package Manager</h3>
+<p>The plugin is a Swift package, and Flutter builds it through its <a href="https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers">Swift Package Manager integration</a>, on by default since Flutter 3.44. A new app needs nothing more. It takes Xcode 15 or later.</p>
+<p>If your app turned Swift Package Manager off (<code>flutter config --list</code> shows <code>enable-swift-package-manager: false</code>), turn it back on for all your projects:</p>
+<div class="highlight"><pre id="__code_40"><span></span><nav class="md-code__nav"><button class="md-code__button" title="Copy to clipboard" data-clipboard-target="#__code_40 &gt; code" data-md-type="copy"></button></nav><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-5-1"></a>flutter<span class="w"> </span>config<span class="w"> </span>--enable-swift-package-manager
+</code></pre></div>
+<p>or for this app only, in <code>pubspec.yaml</code>, which also covers CI and the other developers:</p>
+<div class="highlight"><pre id="__code_41"><span></span><nav class="md-code__nav"><button class="md-code__button" title="Copy to clipboard" data-clipboard-target="#__code_41 &gt; code" data-md-type="copy"></button></nav><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-6-1"></a><span class="nt">flutter</span><span class="p">:</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-6-2"></a><span class="w">  </span><span class="nt">config</span><span class="p">:</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-6-3"></a><span class="w">    </span><span class="nt">enable-swift-package-manager</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</code></pre></div>
+<p>The next <code>flutter run</code> or <code>flutter build ios</code> adds the Swift packages to <code>ios/Runner.xcodeproj</code>: commit that change. Plugins without a Swift package keep coming from CocoaPods, so the <code>Podfile</code> stays while the app has any. Once every plugin is a Swift package, Flutter suggests removing CocoaPods: run <code>pod deintegrate</code> in <code>ios/</code> and delete the <code>Podfile</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Add-to-app</p>
+<p>A Flutter module inside a native iOS app still uses CocoaPods, since 
+Flutter does not build modules with Swift Package Manager yet (<a href="https://github.com/flutter/flutter/issues/146957">flutter/flutter#146957</a>). The plugin keeps its podspec for these apps, on MapLibre iOS 7.0.0: later versions are not published to CocoaPods.</p>
+</div>
+<h2 id="web">Web</h2>
+<p>On web, the plugin renders with <a href="https://maplibre.org/maplibre-gl-js/docs/">MapLibre GL JS</a>, and it loads that library itself: nothing needs to be added to <code>web/index.html</code>. The plugin imports the exact build it is tested against, stylesheet included, before the first map is built.</p>
+<div class="admonition warning">
+<p class="admonition-title">Upgrading from an older version</p>
+<p>If your <code>index.html</code> still has the <code>maplibre-gl.js</code> script and <code>maplibre-gl.css</code> link tags from an earlier setup, remove them. An existing <code>maplibregl</code> global is reused as it is, so a manually pinned copy silently overrides the version the plugin is tested against.</p>
+</div>
+<h2 id="basic-usage">Basic Usage</h2>
+<div class="highlight"><pre id="__code_42"><span></span><nav class="md-code__nav"><button class="md-code__button" title="Copy to clipboard" data-clipboard-target="#__code_42 &gt; code" data-md-type="copy"></button></nav><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-7-1"></a><span class="k">import</span><span class="w"> </span><span class="s1">'package:flutter/material.dart'</span><span class="p">;</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-7-2"></a><span class="k">import</span><span class="w"> </span><span class="s1">'package:maplibre_gl/maplibre_gl.dart'</span><span class="p">;</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-7-3"></a>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-7-4"></a><span class="kd">class</span><span class="w"> </span><span class="nc">MapPage</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">StatelessWidget</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-7-5"></a><span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">MapPage</span><span class="p">({</span><span class="k">super</span><span class="p">.</span><span class="n">key</span><span class="p">});</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-7-6"></a>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-7-7"></a><span class="w">  </span><span class="nd">@override</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-7-8"></a><span class="w">  </span><span class="n">Widget</span><span class="w"> </span><span class="n">build</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-7-9"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Scaffold</span><span class="p">(</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-7-10"></a><span class="w">      </span><span class="nl">body:</span><span class="w"> </span><span class="n">MapLibreMap</span><span class="p">(</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-7-11"></a><span class="w">        </span><span class="nl">initialCameraPosition:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">CameraPosition</span><span class="p">(</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-7-12"></a><span class="w">          </span><span class="nl">target:</span><span class="w"> </span><span class="n">LatLng</span><span class="p">(</span><span class="m">51.5</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="m">0.09</span><span class="p">),</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-7-13"></a><span class="w">          </span><span class="nl">zoom:</span><span class="w"> </span><span class="m">11</span><span class="p">,</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-7-14"></a><span class="w">        </span><span class="p">),</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-7-15"></a><span class="w">        </span><span class="nl">styleString:</span><span class="w"> </span><span class="n">MapLibreStyles</span><span class="p">.</span><span class="n">demo</span><span class="p">,</span>
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-7-16"></a><span class="w">      </span><span class="p">),</span>
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-7-17"></a><span class="w">    </span><span class="p">);</span>
+<a id="__codelineno-7-18" name="__codelineno-7-18" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-7-18"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-7-19" name="__codelineno-7-19" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-7-19"></a><span class="p">}</span>
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Style URL</p>
+<p>Pass any MapLibre-compatible style URL to <code>styleString</code>: a hosted provider such as
+<a href="https://www.maptiler.com/">MapTiler</a> or <a href="https://protomaps.com/">Protomaps</a>, your own
+tile server, or a style JSON shipped as an asset. See <a href="https://maplibre.org/flutter-maplibre-gl/concepts/styles/">Map Styles</a>.</p>
+</div>
+<h2 id="web-advanced-setup">Web: advanced setup</h2>
+<h3 id="requirements">Requirements</h3>
+<p>The browser has to provide <strong>WebGL2</strong>. MapLibre GL JS 6 
+draws with it and no longer falls back to WebGL1, so a browser without 
+it shows no map at all. Two cases end differently:</p>
+<ul>
+<li><strong>The browser has no WebGL2 at all</strong>, as on Safari and 
+iOS before 15, and on Chrome and Firefox from before 2017. Flutter's own
+ renderer asks for WebGL1 on such a browser, so the app around the map 
+keeps working and only the map goes missing, which is what makes this 
+easy to miss. The plugin logs the cause when this happens.</li>
+<li><strong>WebGL2 exists but no context can be created</strong>, 
+because the browser blocklists it for the GPU driver, or hardware 
+acceleration is switched off. Flutter's renderer asks for WebGL2 there, 
+and does not fall back either, so the whole app stays blank and the 
+library version makes no difference.</li>
+</ul>
+<p>Only the first case has a way out: MapLibre GL JS 5, the last major version with
+the WebGL1 fallback. Point the plugin at a version 5 copy with
+<code>MapLibreMap.webLibrarySource</code>, exactly as for
+<a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#self-hosting-maplibre-gl-js">self-hosting</a>. The plugin keeps working against
+it, but you then stay off the version it is tested against.</p>
+<h3 id="content-security-policy">Content-Security-Policy</h3>
+<p>Skip this if your app has no CSP. If it does, three things need allowing: the
+plugin imports the library, which a CSP governs like any other script; the style
+and the tiles are fetched; and MapLibre GL JS runs its tile work in a Web Worker.
+That worker is built from a <code>blob:</code> URL whenever the library is loaded
+cross-origin, which is what a CDN is.</p>
+<div class="highlight"><pre id="__code_43"><span></span><nav class="md-code__nav"><button class="md-code__button" title="Copy to clipboard" data-clipboard-target="#__code_43 &gt; code" data-md-type="copy"></button></nav><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-8-1"></a>script-src 'self' https://unpkg.com ;
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-8-2"></a>connect-src 'self' https://unpkg.com https://your.tile.host ;
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-8-3"></a>worker-src 'self' blob: ;
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-8-4"></a>img-src data: blob: 'self' ;
+</code></pre></div>
+<p><a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#self-hosting-maplibre-gl-js">Self-hosting</a> the library makes the worker same-origin, so <code>blob:</code> is not needed in <code>worker-src</code> and the CDN host drops out of <code>script-src</code> and <code>connect-src</code>.</p>
+<h3 id="self-hosting-maplibre-gl-js">Self-hosting MapLibre GL JS</h3>
+<p>If a Content-Security-Policy rules out the CDN, or you prefer serving
+ the library yourself (for example as web assets), point the plugin at 
+your copy before the first map is built:</p>
+<div class="highlight"><pre id="__code_44"><span></span><nav class="md-code__nav"><button class="md-code__button" title="Copy to clipboard" data-clipboard-target="#__code_44 &gt; code" data-md-type="copy"></button></nav><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-9-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-9-2"></a><span class="w">  </span><span class="n">MapLibreMap</span><span class="p">.</span><span class="n">webLibrarySource</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">MapLibreJsSource</span><span class="p">.</span><span class="n">urls</span><span class="p">(</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-9-3"></a><span class="w">    </span><span class="nl">scriptUrl:</span><span class="w"> </span><span class="s1">'https://your.host/maplibre-gl.mjs'</span><span class="p">,</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-9-4"></a><span class="w">    </span><span class="nl">styleUrl:</span><span class="w"> </span><span class="s1">'https://your.host/maplibre-gl.css'</span><span class="p">,</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-9-5"></a><span class="w">  </span><span class="p">);</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-9-6"></a><span class="w">  </span><span class="n">runApp</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">MyApp</span><span class="p">());</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-9-7"></a><span class="p">}</span>
+</code></pre></div>
+<p>MapLibre GL JS 6 is an ES module, so <code>scriptUrl</code> points at the <code>.mjs</code> build. Serve the whole <code>dist</code>
+ directory, not just that one file: the library resolves its worker 
+relative to its own URL, so the worker build has to sit next to it. 
+Check too that your server answers <code>.mjs</code> with a JavaScript MIME type, <code>text/javascript</code>: a module script is refused outright when the type is something else, such as the <code>application/octet-stream</code> some servers still default to.</p>
+<p>If the page loads MapLibre GL JS itself, set <code>MapLibreMap.webLibrarySource = const MapLibreJsSource.preloaded()</code>: the plugin then imports nothing and waits for the <code>maplibregl</code> global. An ES module defines no global on its own, so the page has to publish one:</p>
+<div class="highlight"><pre id="__code_45"><span></span><nav class="md-code__nav"><button class="md-code__button" title="Copy to clipboard" data-clipboard-target="#__code_45 &gt; code" data-md-type="copy"></button></nav><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-10-1"></a><span class="p">&lt;</span><span class="nt">script</span> <span class="na">type</span><span class="o">=</span><span class="s">"module"</span><span class="p">&gt;</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-10-2"></a><span class="w">  </span><span class="nb">globalThis</span><span class="p">.</span><span class="nx">maplibregl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="k">import</span><span class="p">(</span><span class="s1">'/your/path/maplibre-gl.mjs'</span><span class="p">);</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-10-3"></a><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</code></pre></div>
+<h3 id="calling-maplibre-gl-js-yourself">Calling MapLibre GL JS yourself</h3>
+<p>Because the library is loaded by the plugin, the <code>maplibregl</code>
+ global no longer exists at page parse time. An app that calls into 
+MapLibre GL JS with its own JS interop, for example to register a custom
+ protocol with <code>addProtocol</code>, must await <code>MapLibreMap.ensureWebLibraryLoaded()</code> first:</p>
+<div class="highlight"><pre id="__code_46"><span></span><nav class="md-code__nav"><button class="md-code__button" title="Copy to clipboard" data-clipboard-target="#__code_46 &gt; code" data-md-type="copy"></button></nav><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-11-1"></a><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-11-2"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">kIsWeb</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-11-3"></a><span class="w">    </span><span class="kd">await</span><span class="w"> </span><span class="n">MapLibreMap</span><span class="p">.</span><span class="n">ensureWebLibraryLoaded</span><span class="p">();</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-11-4"></a><span class="w">    </span><span class="c1">// maplibregl is now usable from JS interop.</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-11-5"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-11-6"></a><span class="w">  </span><span class="n">runApp</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">MyApp</span><span class="p">());</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-11-7"></a><span class="p">}</span>
+</code></pre></div>
+<p>On Android and iOS <code>MapLibreMap.ensureWebLibraryLoaded()</code> completes immediately, so it is safe to await unconditionally.</p>
+<h3 id="pmtiles-on-web">PMTiles on web</h3>
+<p>To read <a href="https://maplibre.org/flutter-maplibre-gl/advanced/pmtiles/">PMTiles</a> sources on web, load the <code>pmtiles</code> script in <code>index.html</code> and register the protocol from Dart. The registration used to be an inline script in <code>index.html</code>, but it needs the <code>maplibregl</code> global, which no longer exists at page parse time, so it moved into <code>main()</code> behind <code>MapLibreMap.ensureWebLibraryLoaded()</code>:</p>
+<div class="highlight"><span class="filename">web/index.html</span><pre id="__code_47"><span></span><nav class="md-code__nav"><button class="md-code__button" title="Copy to clipboard" data-clipboard-target="#__code_47 &gt; code" data-md-type="copy"></button></nav><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-12-1"></a><span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-12-2"></a>    <span class="cm">&lt;!-- ...existing head tags... --&gt;</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-12-3"></a><span class="hll">    <span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"https://unpkg.com/pmtiles@4.4.0/dist/pmtiles.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</span><a id="__codelineno-12-4" name="__codelineno-12-4" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-12-4"></a><span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">lib/main.dart</span><pre id="__code_48"><span></span><nav class="md-code__nav"><button class="md-code__button" title="Copy to clipboard" data-clipboard-target="#__code_48 &gt; code" data-md-type="copy"></button></nav><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-13-1"></a><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-13-2"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">kIsWeb</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-13-3"></a><span class="w">    </span><span class="kd">await</span><span class="w"> </span><span class="n">MapLibreMap</span><span class="p">.</span><span class="n">ensureWebLibraryLoaded</span><span class="p">();</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-13-4"></a><span class="w">    </span><span class="n">registerPmTilesProtocol</span><span class="p">(</span><span class="s1">'https://your.host/archive.pmtiles'</span><span class="p">);</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-13-5"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-13-6"></a><span class="w">  </span><span class="n">runApp</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">MyApp</span><span class="p">());</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="https://maplibre.org/flutter-maplibre-gl/getting-started/#__codelineno-13-7"></a><span class="p">}</span>
+</code></pre></div>
+<p><code>registerPmTilesProtocol</code> is a small piece of JS interop around <code>maplibregl.addProtocol</code> and the <code>pmtiles</code> global. See <a href="https://github.com/maplibre/flutter-maplibre-gl/blob/main/maplibre_gl_example/lib/pmtiles_protocol_web.dart"><code>pmtiles_protocol_web.dart</code></a>
+ in the example app for a complete implementation, including the 
+conditional import that keeps the app compiling for Android and iOS.</p>
+<h2 id="minimum-versions">Minimum versions</h2>
+<div class="md-typeset__scrollwrap"><div class="md-typeset__table"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Minimum version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flutter</td>
+<td>3.44.0</td>
+</tr>
+<tr>
+<td>Dart</td>
+<td>3.12.0</td>
+</tr>
+<tr>
+<td>Android</td>
+<td>API 24 (Android 7.0)</td>
+</tr>
+<tr>
+<td>iOS</td>
+<td>iOS 15.5</td>
+</tr>
+<tr>
+<td>Web</td>
+<td>WebGL2, see <a href="https://maplibre.org/flutter-maplibre-gl/getting-started/#requirements">Requirements</a></td>
+</tr>
+<tr>
+<td>JDK</td>
+<td>21</td>
+</tr>
+</tbody>
+</table></div></div>
+<p>The JDK version is for building: the Android side targets Java 21, so JDK 17 fails with <code>invalid source release: 21</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="" style="top: 128px;" tabindex="-1">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer">
+        
+          
+          <a href="https://maplibre.org/flutter-maplibre-gl/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Home">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Home
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="https://maplibre.org/flutter-maplibre-gl/migration/" class="md-footer__link md-footer__link--next" aria-label="Next: Migration Guide">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Migration Guide
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Built on <a href="https://github.com/maplibre/maplibre-native">MapLibre Native</a> and <a href="https://github.com/maplibre/maplibre-gl-js">MapLibre GL JS</a>. Demo maps render MapLibre demo tiles (Natural Earth data), OpenFreeMap and Protomaps basemaps; map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/maplibre/flutter-maplibre-gl" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"></path></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://osmus.slack.com/archives/C01G3D28DAB" target="_blank" rel="noopener" title="osmus.slack.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M94.1 315.1c0 25.9-21.2 47.1-47.1 47.1S0 341 0 315.1 21.2 268 47.1 268h47.1v47.1zm23.7 0c0-25.9 21.2-47.1 47.1-47.1s47.1 21.2 47.1 47.1v117.8c0 25.9-21.2 47.1-47.1 47.1s-47.1-21.2-47.1-47.1zm47.1-189c-25.9 0-47.1-21.2-47.1-47.1s21.2-47 47.1-47S212 53.2 212 79.1v47.1h-47.1zm0 23.7c25.9 0 47.1 21.2 47.1 47.1S190.8 244 164.9 244H47.1C21.2 244 0 222.8 0 196.9s21.2-47.1 47.1-47.1zm189 47.1c0-25.9 21.2-47.1 47.1-47.1s47 21.2 47 47.1-21.2 47.1-47.1 47.1h-47.1v-47.1zm-23.7 0c0 25.9-21.2 47.1-47.1 47.1S236 222.8 236 196.9V79.1c0-25.9 21.2-47.1 47.1-47.1s47.1 21.2 47.1 47.1zm-47.1 189c25.9 0 47.1 21.2 47.1 47.1s-21.2 47-47.1 47-47.1-21.2-47.1-47.1v-47.1h47.1zm0-23.7c-25.9 0-47.1-21.2-47.1-47.1s21.2-47.1 47.1-47.1h117.8c25.9 0 47.1 21.2 47.1 47.1s-21.2 47.1-47.1 47.1z"></path></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset">Copied to clipboard</div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading" style="--md-progress-value: 100;"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":".","features":["navigation.instant","navigation.instant.progress","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","toc.follow","content.action.edit","content.code.copy","content.code.annotate","search.highlight"],"redirect":null,"search":"./assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="Getting%20Started%20-%20MapLibre%20Flutter_files/bundle.9e76c64c.min.js"></script><div style="position: fixed; height: 100%; top: 0px; z-index: 4;"></div>
+      
+      
+    
+  
+<div class="mermaidTooltip" style="opacity: 0; position: absolute; text-align: center; max-width: 200px; padding: 2px; font-size: 12px; background: rgb(255, 255, 222); border: 1px solid rgb(51, 51, 51); border-radius: 2px; pointer-events: none; z-index: 100;"></div></body></html>
