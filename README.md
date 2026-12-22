@@ -99,7 +99,3 @@ To build an APK for a specific Android CPU architecture, pass Flutter’s `--tar
 - Bhavesh
 - Tuhin
 - Shreyash
-
-## License
-
-No license has been specified yet.
