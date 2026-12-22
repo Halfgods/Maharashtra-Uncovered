@@ -1,0 +1,646 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-12-20",
+  "title": "Maharashtra Uncovered — Featured Heritage Stories",
+  "description": "Story data for the five featured stories in the app, plus verified YouTube animation links and verified source websites for each story.",
+  "app_source": "lib/core/data/heritage_data.dart",
+  "verification": {
+    "checked_on": "2026-12-20",
+    "youtube_method": "Each link was checked via its YouTube watch page (ytInitialPlayerResponse) and oEmbed endpoint; animation style was checked by downloading and reviewing three YouTube preview frames (hq1, hq2, hq3) per video. Continuous-motion download was blocked by YouTube (HTTP 403), so animation classification relies on channel/category metadata and the three preview frames.",
+    "sources_method": "Each source website was fetched over HTTP(S) on 2026-12-20; HTTP 200, page title and relevant supporting text were confirmed before inclusion.",
+    "story_data_note": "All story fields mirror lib/core/data/heritage_data.dart verbatim (including app asset image paths) so this file can back the existing UI without app changes. Discrepancies found during verification are recorded in each story's verification_notes and were not silently edited.",
+    "app_files_modified": false,
+    "existing_dataset_modified": false
+  },
+  "stories": [
+    {
+      "id": "gateway-of-india",
+      "name": "Gateway of India",
+      "subtitle": "Mumbai, Maharashtra",
+      "location": "Mumbai",
+      "distance": "2.8 km",
+      "category": "Monument",
+      "image": "assets/images/gateway_hero.jpg",
+      "archive_image": "assets/images/gateway_old.jpg",
+      "description": "A majestic monument built to commemorate the visit of King George V and Queen Mary to India in 1911, the Gateway of India stands as a symbol of Mumbai's rich history.",
+      "did_you_know": "The Gateway of India was originally built as a ceremonial arch to welcome King George V and Queen Mary on their 1911 visit — the last British monarchs to rule India.",
+      "then_now": "Then: Built in the Indo-Saracenic style from yellow basalt, the Gateway served as the landing point for British governors and viceroys arriving in Bombay by sea.\n\nNow: It is Mumbai's most recognisable landmark, standing on the waterfront of the Arabian Sea next to the Taj Mahal Palace Hotel, surrounded by ferry boats to Elephanta Island and crowds of visitors.",
+      "audio_duration": {
+        "minutes": 2,
+        "seconds": 10
+      },
+      "timeline": [
+        {
+          "year": "1911",
+          "title": "Foundation stone laid",
+          "description": "Laid to commemorate the royal visit of King George V and Queen Mary.",
+          "image": "assets/images/gateway_old.jpg"
+        },
+        {
+          "year": "1924",
+          "title": "Gateway opens",
+          "description": "The monument is completed and opened to the public.",
+          "image": "assets/images/gateway_hero.jpg"
+        },
+        {
+          "year": "1948",
+          "title": "Last British troops leave",
+          "description": "The First Battalion of the Somerset Light Infantry departs through the Gateway.",
+          "image": "assets/images/gateway_old.jpg"
+        }
+      ],
+      "facts": [
+        "Foundation stone laid on 31 March 1911 by George V.",
+        "Designed by architect George Wittet.",
+        "Opened to the public on 4 December 1924.",
+        "Built from yellow basalt brought from nearby quarries."
+      ],
+      "latitude": 18.921984,
+      "longitude": 72.834654,
+      "youtube_videos": [
+        {
+          "id": "dT_ApSvWB9c",
+          "url": "https://www.youtube.com/watch?v=dT_ApSvWB9c",
+          "thumbnail_url": "https://i.ytimg.com/vi/dT_ApSvWB9c/hqdefault.jpg",
+          "title": "Gateway Of India: History | Historic Monument | Superphat Studio",
+          "channel": "Creative House",
+          "channel_url": "https://www.youtube.com/@SuperphatStudio",
+          "duration": "3:58",
+          "duration_seconds": 238,
+          "views": 19251,
+          "published": "2020-12-25",
+          "animation_format": "2D illustrated motion-graphics explainer (drawn animation with archival photos)",
+          "relevance": "Explains the history and construction of the Gateway of India.",
+          "verified_on": "2026-12-20"
+        },
+        {
+          "id": "gzRgGbKgJKs",
+          "url": "https://www.youtube.com/watch?v=gzRgGbKgJKs",
+          "thumbnail_url": "https://i.ytimg.com/vi/gzRgGbKgJKs/hqdefault.jpg",
+          "title": "Gateway of India Construction Story in Hindi || ANIMATION VIDEO",
+          "channel": "THE HISTORY. FILES",
+          "channel_url": "https://www.youtube.com/@thehistoryfiles122",
+          "duration": "4:02",
+          "duration_seconds": 242,
+          "views": 686,
+          "published": "2026-05-18",
+          "animation_format": "AI-style animated historical story (Hindi)",
+          "relevance": "Narrates how the Gateway of India was built, from 1911 to the present (video description).",
+          "verified_on": "2026-12-20"
+        },
+        {
+          "id": "Z_uPlFHu8Ng",
+          "url": "https://www.youtube.com/watch?v=Z_uPlFHu8Ng",
+          "thumbnail_url": "https://i.ytimg.com/vi/Z_uPlFHu8Ng/hqdefault.jpg",
+          "title": "Famous Places in Mumbai for Kids | Gateway of India Story (Ages 5-9)",
+          "channel": "LearnwithAishvika",
+          "channel_url": "https://www.youtube.com/@LearnwithAishvika",
+          "duration": "3:47",
+          "duration_seconds": 227,
+          "views": 23,
+          "published": "2026-08-31",
+          "animation_format": "2D animated educational story for kids (English)",
+          "relevance": "Kid-friendly animated story visiting the Gateway of India; not a detailed history.",
+          "verified_on": "2026-12-20"
+        },
+        {
+          "id": "HxQtP1q8-Yc",
+          "url": "https://www.youtube.com/watch?v=HxQtP1q8-Yc",
+          "thumbnail_url": "https://i.ytimg.com/vi/HxQtP1q8-Yc/hqdefault.jpg",
+          "title": "Gattu Visits Gateway of India | English Moral Stories | English Animated | #puntoon #shorts",
+          "channel": "PunToon Kids Fun & Learn - English",
+          "channel_url": "https://www.youtube.com/@PunToonKidsFunandLearn-English",
+          "duration": "0:37",
+          "duration_seconds": 37,
+          "views": 954,
+          "published": "2024-01-20",
+          "animation_format": "2D cartoon animated short (English)",
+          "relevance": "Cartoon short set at the Gateway of India; entertainment/kids moral rather than history.",
+          "verified_on": "2026-12-20"
+        }
+      ],
+      "source_websites": [
+        {
+          "title": "Gateway of India",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Gateway_of_India",
+          "supports": "1924 completion and public opening on 4 December 1924; architect George Wittet; yellow basalt Indo-Saracenic arch; commemorates the 1911 visit of King George V and Queen Mary; last British troops (1st Battalion, Somerset Light Infantry) left through it on 28 February 1948."
+        },
+        {
+          "title": "The Gateway of India",
+          "publisher": "Department of Tourism, Government of Maharashtra",
+          "url": "https://maharashtratourism.gov.in/spotlights/the-gateway-of-india/",
+          "supports": "Official state tourism page for the Gateway of India (HTTP 200; title confirms the page)."
+        },
+        {
+          "title": "Mumbai City",
+          "publisher": "Department of Tourism, Government of Maharashtra",
+          "url": "https://maharashtratourism.gov.in/districts/mumbai-city/",
+          "supports": "Built in 1924; marks the 1911 royal visit of King George V and Queen Mary; one of Mumbai's most popular landmarks."
+        }
+      ],
+      "verification_notes": [
+        "Confirmed by sources: 1911 royal visit, Indo-Saracenic basalt architecture, George Wittet as architect, opening on 4 December 1924, and the 1948 departure of the last British troops through the Gateway.",
+        "Date discrepancy: the app says the foundation stone was laid on 31 March 1911 by George V (facts and 1911 timeline entry), while current Wikipedia text (cited to Dwivedi & Mehrotra) says it was laid on 31 March 1913 by the then Governor of Bombay, Sir George Sydenham Clarke, with Wittet's final design sanctioned in August 1914.",
+        "Phrase to review: did_you_know calls George V and Queen Mary 'the last British monarchs to rule India'; George V was Emperor of India 1910–1936, while George VI was the last Emperor of India (until 1947). The app wording is imprecise."
+      ]
+    },
+    {
+      "id": "raigad-fort",
+      "name": "Raigad Fort",
+      "subtitle": "The Capital of Swarajya",
+      "location": "Raigad",
+      "distance": "4.5 km",
+      "category": "Fort",
+      "image": "assets/images/raigad_nagarkhana.jpg",
+      "archive_image": "assets/images/raigad_home.jpg",
+      "description": "Perched on a hilltop in the Sahyadri ranges, Raigad Fort was the capital of Chhatrapati Shivaji Maharaj's Swarajya. Its towering bastions, royal courts and granaries still echo with stories of courage and self-rule.",
+      "did_you_know": "Raigad Fort was chosen as the capital of Swarajya in 1674, the year Chhatrapati Shivaji Maharaj was crowned here.",
+      "then_now": "Then: A thriving capital with a royal court, mint, granaries and markets, Raigad was the seat of Maratha power in the 17th century.\n\nNow: The fort is a protected monument and a popular trekking destination, with the Nagarkhana, queen's quarters and Shivaji Maharaj's samadhi still standing on the plateau.",
+      "audio_duration": {
+        "minutes": 2,
+        "seconds": 30
+      },
+      "timeline": [
+        {
+          "year": "1656",
+          "title": "Construction begins",
+          "description": "Construction begins under Chhatrapati Shivaji Maharaj.",
+          "image": "assets/images/raigad_home.jpg"
+        },
+        {
+          "year": "1674",
+          "title": "Coronation of Chhatrapati Shivaji Maharaj",
+          "description": "Raigad becomes the capital of Swarajya.",
+          "image": "assets/images/raigad_towers.jpg"
+        },
+        {
+          "year": "1818",
+          "title": "Falls to the British",
+          "description": "The fort passes into British hands after a long siege.",
+          "image": "assets/images/raigad_inscription.jpg"
+        }
+      ],
+      "facts": [
+        "Capital of Swarajya under Chhatrapati Shivaji Maharaj.",
+        "Located at an altitude of about 820 metres in the Sahyadris.",
+        "The Nagarkhana drum house once announced royal ceremonies.",
+        "Chhatrapati Shivaji Maharaj's samadhi stands within the fort."
+      ],
+      "latitude": 18.2345,
+      "longitude": 73.44,
+      "youtube_videos": [
+        {
+          "id": "4BnMlOkagGQ",
+          "url": "https://www.youtube.com/watch?v=4BnMlOkagGQ",
+          "thumbnail_url": "https://i.ytimg.com/vi/4BnMlOkagGQ/hqdefault.jpg",
+          "title": "छत्रपती शिवाजी महाराजांचा राज्याभिषेक 🚩 | Raigad Fort 1674 | Cinematic 3D Animated Short Film",
+          "channel": "Rediscovering Bharat, One Story at a Time",
+          "channel_url": "https://www.youtube.com/@Cinekriti",
+          "duration": "3:26",
+          "duration_seconds": 206,
+          "views": 294,
+          "published": "2026-11-25",
+          "animation_format": "Cinematic 3D/AI-animated short film",
+          "relevance": "Dramatises Chhatrapati Shivaji Maharaj's coronation at Raigad Fort on 6 June 1674 (video description).",
+          "verified_on": "2026-12-20"
+        },
+        {
+          "id": "lRQc_y15E0I",
+          "url": "https://www.youtube.com/watch?v=lRQc_y15E0I",
+          "thumbnail_url": "https://i.ytimg.com/vi/lRQc_y15E0I/hqdefault.jpg",
+          "title": "हिरकणी – आईच्या प्रेमाने जिंकला रायगड! When a Mother Defied Raigad Fort | Hirkani Legend 🌙",
+          "channel": "Artist Shubham Kamblee",
+          "channel_url": "https://www.youtube.com/@ArtistShubhamKamble",
+          "duration": "5:55",
+          "duration_seconds": 355,
+          "views": 232693,
+          "published": "2026-02-12",
+          "animation_format": "AI-animated illustrated story (legend)",
+          "relevance": "Hirkani legend tied to Raigad Fort — a mother scales the fort cliff at night to reach her child.",
+          "verified_on": "2026-12-20"
+        },
+        {
+          "id": "ZssdUQT6Q5g",
+          "url": "https://www.youtube.com/watch?v=ZssdUQT6Q5g",
+          "thumbnail_url": "https://i.ytimg.com/vi/ZssdUQT6Q5g/hqdefault.jpg",
+          "title": "हिरकणीची शौर्यगाथा | hirkani chi gosht | मराठी ऐतिहासिक गोष्ट| marathi goshti for kids | 3D cartoon",
+          "channel": "goshtmasti",
+          "channel_url": "https://www.youtube.com/@goshtmasti",
+          "duration": "5:33",
+          "duration_seconds": 333,
+          "views": 239046,
+          "published": "2026-11-20",
+          "animation_format": "3D animated cartoon story for kids (Marathi)",
+          "relevance": "Marathi children's 3D cartoon retelling the Hirkani legend of Raigad Fort.",
+          "verified_on": "2026-12-20"
+        },
+        {
+          "id": "TIFyLrc8HVU",
+          "url": "https://www.youtube.com/watch?v=TIFyLrc8HVU",
+          "thumbnail_url": "https://i.ytimg.com/vi/TIFyLrc8HVU/hqdefault.jpg",
+          "title": "आईच्या मायेपुढे रायगडाचा कडाही हरला! 🚩 | हिरकणीची थरारक शौर्यगाथा | Hirkani – The Brave Mother",
+          "channel": "🚩HINDAVI SWARAJ OFFICIAL 🚩",
+          "channel_url": "https://www.youtube.com/@HINDAVISWARAJOFFICIAL",
+          "duration": "10:50",
+          "duration_seconds": 650,
+          "views": 1979240,
+          "published": "2026-08-19",
+          "animation_format": "AI-animated cinematic story (Marathi)",
+          "relevance": "Long-form retelling of the Hirkani legend at Raigad Fort; highest-viewed video in this set.",
+          "verified_on": "2026-12-20"
+        },
+        {
+          "id": "Ve52OlomXvI",
+          "url": "https://www.youtube.com/watch?v=Ve52OlomXvI",
+          "thumbnail_url": "https://i.ytimg.com/vi/Ve52OlomXvI/hqdefault.jpg",
+          "title": "Hirkani - A story of a brave mother | Shivaji Maharaj Stories in English #cubkidsenglish",
+          "channel": "CubKidsEnglish",
+          "channel_url": "https://www.youtube.com/@CubKidsEnglish",
+          "duration": "1:45",
+          "duration_seconds": 105,
+          "views": 30364,
+          "published": "2025-03-15",
+          "animation_format": "2D cartoon animated story (English)",
+          "relevance": "English 2D animated retelling of the Hirkani story at Raigad Fort.",
+          "verified_on": "2026-12-20"
+        },
+        {
+          "id": "9aADlJwa2OE",
+          "url": "https://www.youtube.com/watch?v=9aADlJwa2OE",
+          "thumbnail_url": "https://i.ytimg.com/vi/9aADlJwa2OE/hqdefault.jpg",
+          "title": "हिरकणी | The Brave Mother of Raigad ❤️ | Hirkani Story | 3D & 2D Animated Film",
+          "channel": "Nayan Gavture",
+          "channel_url": "https://www.youtube.com/@nayanshorts2008k",
+          "duration": "1:12",
+          "duration_seconds": 72,
+          "views": 1138,
+          "published": "2026-08-25",
+          "animation_format": "2D/3D animated short film",
+          "relevance": "Short animated film on the Hirkani legend at Raigad Fort.",
+          "verified_on": "2026-12-20"
+        }
+      ],
+      "source_websites": [
+        {
+          "title": "Raigad Fort",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Raigad_Fort",
+          "supports": "Fort constructed 1656–1674 under the Maratha Empire; Shivaji Maharaj crowned here and chose Raigad as his capital in 1674; elevation 820 m ASL; Nagarkhana Darwaja, queen's quarters, granaries, samadhi; Maratha control 1656–1689 and 1739–1818, East India Company rule from 1818; Hirkani (Hirakani Buruj) legend."
+        },
+        {
+          "title": "Raigad District",
+          "publisher": "Department of Tourism, Government of Maharashtra",
+          "url": "https://maharashtratourism.gov.in/districts/raigad/",
+          "supports": "Official state tourism page: Raigad Fort was the second capital of the Maratha Empire and the seat of Chhatrapati Shivaji Maharaj; the district is named after the fort."
+        }
+      ],
+      "verification_notes": [
+        "Confirmed by sources: construction from 1656, 1674 coronation and Raigad as capital of Swarajya, elevation of about 820 m, Nagarkhana Darwaja, samadhi on the plateau, and the 1818 transition to British rule.",
+        "Only one verified video is directly about Raigad Fort's history (the 1674 coronation short film); the other five are animated retellings of the Hirkani legend, which is associated with Raigad Fort (Hirakani Buruj). Their relevance fields state this.",
+        "Coordinates in the app (18.2345, 73.44) are within about 150 m of Wikipedia's coordinates (18.2335, 73.4406)."
+      ]
+    },
+    {
+      "id": "kanheri-caves",
+      "name": "Kanheri Caves",
+      "subtitle": "Mumbai, Maharashtra",
+      "location": "Mumbai",
+      "distance": "1.2 km",
+      "category": "Historical Site",
+      "image": "assets/images/kanheri.jpg",
+      "archive_image": "",
+      "description": "Carved into a basalt hill inside Sanjay Gandhi National Park, the Kanheri Caves are a network of rock-cut Buddhist caves, prayer halls and monasteries dating back over 2,000 years.",
+      "did_you_know": "Kanheri has more than 100 caves, cut into the hillside between the 1st century BCE and the 10th century CE. Cave 3 is a large prayer hall supported by massive stone pillars.",
+      "then_now": "Then: A living Buddhist monastic complex on the ancient trade route between ports on the Konkan coast and inland cities.\n\nNow: A protected heritage site inside a national park, reached by a short walk past streams and forest.",
+      "audio_duration": {
+        "minutes": 1,
+        "seconds": 45
+      },
+      "timeline": [
+        {
+          "year": "1st c. BCE",
+          "title": "First caves carved",
+          "description": "Buddhist monks begin excavating caves and prayer halls.",
+          "image": "assets/images/kanheri.jpg"
+        },
+        {
+          "year": "9th c. CE",
+          "title": "Last phase of work",
+          "description": "New chambers and Buddha figures are added.",
+          "image": "assets/images/kanheri.jpg"
+        }
+      ],
+      "facts": [
+        "Over 100 rock-cut caves in a basalt hillside.",
+        "Caves date from the 1st century BCE to the 10th century CE.",
+        "Located inside Sanjay Gandhi National Park, Borivali."
+      ],
+      "latitude": 19.2056,
+      "longitude": 72.8653,
+      "youtube_videos": [
+        {
+          "id": "2U2ebWon2B0",
+          "url": "https://www.youtube.com/watch?v=2U2ebWon2B0",
+          "thumbnail_url": "https://i.ytimg.com/vi/2U2ebWon2B0/hqdefault.jpg",
+          "title": "मुंबई के बीच छिपी 2,000 साल पुरानी दुनिया! | Kanheri Caves की पूरी कहानी",
+          "channel": "Kissa",
+          "channel_url": "https://www.youtube.com/@kissastories_official",
+          "duration": "5:36",
+          "duration_seconds": 336,
+          "views": 133,
+          "published": "2026-10-06",
+          "animation_format": "2D illustrated animated explainer with chapters (Hindi)",
+          "relevance": "Full story of Kanheri Caves: 109 caves, viharas, chaityas, inscriptions and ancient water systems (video description).",
+          "verified_on": "2026-12-20"
+        },
+        {
+          "id": "FPq8HUKBhBU",
+          "url": "https://www.youtube.com/watch?v=FPq8HUKBhBU",
+          "thumbnail_url": "https://i.ytimg.com/vi/FPq8HUKBhBU/hqdefault.jpg",
+          "title": "Mumbai के नीचे दबा है बुद्ध का शहर | Kanheri Caves & Forgotten Buddhist Capital",
+          "channel": "symbol of knowledge",
+          "channel_url": "https://www.youtube.com/@symbolofknowledge",
+          "duration": "5:44",
+          "duration_seconds": 344,
+          "views": 3361,
+          "published": "2026-02-08",
+          "animation_format": "History explainer with presenter and AI-style animated historical scenes (partially animated)",
+          "relevance": "Explains Kanheri Caves as a forgotten Buddhist capital (Hindi).",
+          "verified_on": "2026-12-20"
+        }
+      ],
+      "source_websites": [
+        {
+          "title": "Kanheri Caves",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kanheri_Caves",
+          "supports": "109 caves cut into a basalt outcrop in Sanjay Gandhi National Park; Buddhist sculptures and reliefs dating from the 1st century CE to the 10th century CE; viharas, chaitya halls with stone pillars and stupas, rock-cut water cisterns, and trade links with Konkan ports and inland centres."
+        },
+        {
+          "title": "Kanheri Caves",
+          "publisher": "Department of Tourism, Government of Maharashtra",
+          "url": "https://maharashtratourism.gov.in/cave/kanheri/",
+          "supports": "Official state tourism page: 109 caves in Sanjay Gandhi National Park; monastic dwellings, chaityas with massive pillars and Buddha statues, cisterns and inscriptions; dates the caves between the 1st century BCE and the 10th century CE."
+        },
+        {
+          "title": "Mumbai Suburban District",
+          "publisher": "Department of Tourism, Government of Maharashtra",
+          "url": "https://maharashtratourism.gov.in/districts/mumbai-suburban/",
+          "supports": "Sanjay Gandhi National Park in Borivali is home to the ancient Kanheri Caves."
+        }
+      ],
+      "verification_notes": [
+        "Confirmed by sources: 109 caves (app says 'more than 100'), location in Sanjay Gandhi National Park, Borivali, and a large pillared prayer hall (chaitya).",
+        "Date range: Wikipedia says 1st century CE to 10th century CE; official Maharashtra Tourism says 1st century BCE to 10th century CE. The app uses the wider BCE–CE range, consistent with Maharashtra Tourism.",
+        "Coordinate discrepancy: app uses latitude 19.2056, longitude 72.8653; Wikipedia lists approximately 19.2083, 72.9064 (about 4 km further east). App values were retained unchanged; recommend verifying before map use.",
+        "Only two relevant animated videos were found; most Kanheri YouTube results are live-action vlogs or documentaries (for example Kathaa Indus and Uncharted Ruins) and were excluded from the animation list."
+      ]
+    },
+    {
+      "id": "siddhivinayak-temple",
+      "name": "Siddhivinayak Temple",
+      "subtitle": "Mumbai, Maharashtra",
+      "location": "Mumbai",
+      "distance": "1.8 km",
+      "category": "Temple",
+      "image": "assets/images/siddhivinayak.jpg",
+      "archive_image": "",
+      "description": "One of Mumbai's most visited temples, Shree Siddhivinayak is dedicated to Lord Ganesha and was first built in 1801. Its gold-plated dome and entrance draw lakhs of devotees every day.",
+      "did_you_know": "The original 1801 shrine was built by a contractor named Laxman Vithu Patil on land gifted by a local woman, Deubai Patil, who wanted childless couples to be blessed by Lord Ganesha.",
+      "then_now": "Then: A small square shrine with a dome and a single wooden door, built in 1801.\n\nNow: A large temple complex with a gold-plated roof, marble halls and long queues of devotees from across the world.",
+      "audio_duration": {
+        "minutes": 1,
+        "seconds": 30
+      },
+      "timeline": [
+        {
+          "year": "1801",
+          "title": "Original shrine built",
+          "description": "A small temple is raised in Prabhadevi by Laxman Vithu Patil.",
+          "image": "assets/images/siddhivinayak.jpg"
+        },
+        {
+          "year": "1993",
+          "title": "Golden dome",
+          "description": "The temple is expanded and its dome is plated with gold.",
+          "image": "assets/images/siddhivinayak.jpg"
+        }
+      ],
+      "facts": [
+        "Original shrine built in 1801 in Prabhadevi, Mumbai.",
+        "The inner sanctum holds a black-stone idol of Lord Ganesha.",
+        "Tuesday is the busiest day of the week for visitors."
+      ],
+      "latitude": 19.0169,
+      "longitude": 72.8302,
+      "youtube_videos": [
+        {
+          "id": "xEnK4yHMEF8",
+          "url": "https://www.youtube.com/watch?v=xEnK4yHMEF8",
+          "thumbnail_url": "https://i.ytimg.com/vi/xEnK4yHMEF8/hqdefault.jpg",
+          "title": "Folklores of Mumbai · Ep 8",
+          "channel": "Little Stories Mumbai",
+          "channel_url": "https://www.youtube.com/@LittleStoriesMumbai",
+          "duration": "1:19",
+          "duration_seconds": 79,
+          "views": 1303,
+          "published": "2026-12-19",
+          "animation_format": "2D flat-style animated folklore short",
+          "relevance": "Video description: 'Siddhivinayak ki kahaani ek mannat se shuru hoti hai…' with hashtags #Siddhivinayak and #Prabhadevi.",
+          "verified_on": "2026-12-20"
+        },
+        {
+          "id": "x_VGBFEDyZo",
+          "url": "https://www.youtube.com/watch?v=x_VGBFEDyZo",
+          "thumbnail_url": "https://i.ytimg.com/vi/x_VGBFEDyZo/hqdefault.jpg",
+          "title": "सिद्धिविनायक मंदिर का रहस्य | इतिहास, कथा और दर्शन की पूरी जानकारी | 2D Animation",
+          "channel": "Divyakosh",
+          "channel_url": "https://www.youtube.com/@DIVYAKOSH-Bholenath9",
+          "duration": "7:44",
+          "duration_seconds": 464,
+          "views": 53,
+          "published": "2026-09-13",
+          "animation_format": "2D/AI-animated explainer (labelled 2D Animation by the channel)",
+          "relevance": "Full story of Mumbai's Shree Siddhivinayak Ganapati temple — history, legend, features and darshan (video description).",
+          "verified_on": "2026-12-20"
+        },
+        {
+          "id": "HVX_qrltEBE",
+          "url": "https://www.youtube.com/watch?v=HVX_qrltEBE",
+          "thumbnail_url": "https://i.ytimg.com/vi/HVX_qrltEBE/hqdefault.jpg",
+          "title": "siddhivinayak  temple ki kahani #temple #youtubeshorts",
+          "channel": "Animation.storytoon",
+          "channel_url": "https://www.youtube.com/@animation5927-s1r",
+          "duration": "0:55",
+          "duration_seconds": 55,
+          "views": 1243,
+          "published": "2026-12-15",
+          "animation_format": "2D animated short story",
+          "relevance": "Short animated story of Siddhivinayak temple.",
+          "verified_on": "2026-12-20"
+        },
+        {
+          "id": "J6L07h0uePY",
+          "url": "https://www.youtube.com/watch?v=J6L07h0uePY",
+          "thumbnail_url": "https://i.ytimg.com/vi/J6L07h0uePY/hqdefault.jpg",
+          "title": "श्री सिद्धिविनायक मंदिर का अद्भुत इतिहास 🚩 | गणपति बप्पा की कहानी ❤️",
+          "channel": "Ai_MysteryBoxx",
+          "channel_url": "https://www.youtube.com/@Ai_MysteryBoxx",
+          "duration": "0:33",
+          "duration_seconds": 33,
+          "views": 1487,
+          "published": "2026-12-02",
+          "animation_format": "AI-animated 2D cartoon short",
+          "relevance": "History and founding story of Mumbai's Shree Siddhivinayak temple (video description).",
+          "verified_on": "2026-12-20"
+        },
+        {
+          "id": "ENXRDYTsnbw",
+          "url": "https://www.youtube.com/watch?v=ENXRDYTsnbw",
+          "thumbnail_url": "https://i.ytimg.com/vi/ENXRDYTsnbw/hqdefault.jpg",
+          "title": "Siddhivinayak Temple 🙏 Can Ganesha Really Fulfill Wishes? 😲 | Ganesha Story for Kids #shorts #kids",
+          "channel": "Wonderpixeltales",
+          "channel_url": "https://www.youtube.com/@Wonderpixeltales",
+          "duration": "2:44",
+          "duration_seconds": 164,
+          "views": 15,
+          "published": "2026-12-14",
+          "animation_format": "AI-illustrated animated story for kids (English)",
+          "relevance": "Fictional kids' story inspired by Mumbai's Siddhivinayak Temple (video description); not a history video.",
+          "verified_on": "2026-12-20"
+        }
+      ],
+      "source_websites": [
+        {
+          "title": "About the Temple",
+          "publisher": "Shree Siddhivinayak Ganapati Mandir Trust (official temple website)",
+          "url": "https://www.siddhivinayak.org/about-the-temple/",
+          "supports": "Temple first consecrated on Thursday 19 November 1801 (noted in government records); original small structure housing a black-stone idol of Shree Siddhivinayak in Prabhadevi, Mumbai."
+        },
+        {
+          "title": "Siddhivinayak Temple, Mumbai",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Siddhivinayak_Temple,_Mumbai",
+          "supports": "Originally built by Laxman Vithu and Deubai Patil on 19 November 1801; located in Prabhadevi; Ganesha temple with gold-plated inner roof and wooden doors carved with the Ashtavinayaka; governed by the Shri Siddhi Vinayak Ganpati Temple Trust."
+        },
+        {
+          "title": "Mumbai City",
+          "publisher": "Department of Tourism, Government of Maharashtra",
+          "url": "https://maharashtratourism.gov.in/districts/mumbai-city/",
+          "supports": "Temple built in 1801 and expanded in 1993; dedicated to Lord Ganesha."
+        }
+      ],
+      "verification_notes": [
+        "Confirmed by sources: consecration/origin on 19 November 1801, Prabhadevi location, black-stone Ganesha idol, and expansion in 1993.",
+        "Attribution detail: the app says the shrine was built by a contractor named Laxman Vithu Patil on land gifted by Deubai Patil; Wikipedia credits the temple to Laxman Vithu and Deubai Patil, while the official trust page confirms the 1801 consecration and black-stone idol but does not mention the land-gift or contractor detail.",
+        "The app fact 'Tuesday is the busiest day of the week for visitors' is widely reported but was not confirmed by the three cited sources.",
+        "Excluded from animation links: 'Sutras × Sketches' Ganesha video (vz7tAvQFlWs) is about the Siddhatek temple, not Mumbai's Siddhivinayak; HISTORY TV18, NEWJ and similar results were live-action/photo documentaries."
+      ]
+    },
+    {
+      "id": "bandra-fort",
+      "name": "Bandra Fort",
+      "subtitle": "Mumbai, Maharashtra",
+      "location": "Mumbai",
+      "distance": "2.1 km",
+      "category": "Fort",
+      "image": "assets/images/bandra_fort.jpg",
+      "archive_image": "",
+      "description": "Castella de Aguada, better known as Bandra Fort, is a 17th-century Portuguese fort overlooking the Arabian Sea. Its weathered walls now frame one of Mumbai's favourite sunset spots.",
+      "did_you_know": "The Portuguese built Bandra Fort in 1640 as a watchtower to guard the northern approach to Bombay harbour and the Mahim Bay.",
+      "then_now": "Then: A Portuguese coastal watchtower and battery guarding the sea route into Mahim Bay.\n\nNow: A public heritage promenade adjoining the Bandra–Worli Sea Link, popular for evening walks and views of the sea.",
+      "audio_duration": {
+        "minutes": 1,
+        "seconds": 20
+      },
+      "timeline": [
+        {
+          "year": "1640",
+          "title": "Portuguese fort built",
+          "description": "A watchtower is raised on the rocky point at Bandra.",
+          "image": "assets/images/bandra_fort.jpg"
+        },
+        {
+          "year": "1739",
+          "title": "Maratha control",
+          "description": "The fort passes into Maratha hands after the Portuguese leave.",
+          "image": "assets/images/bandra_fort.jpg"
+        }
+      ],
+      "facts": [
+        "Built by the Portuguese in 1640.",
+        "Original name: Castella de Aguada.",
+        "Looks out over Mahim Bay and the Bandra–Worli Sea Link."
+      ],
+      "latitude": 19.0436,
+      "longitude": 72.8178,
+      "youtube_videos": [
+        {
+          "id": "mKJvbWMycQo",
+          "url": "https://www.youtube.com/watch?v=mKJvbWMycQo",
+          "thumbnail_url": "https://i.ytimg.com/vi/mKJvbWMycQo/hqdefault.jpg",
+          "title": "😱 बांद्रा का 500 साल पुराना इतिहास! Portuguese से Bandra Fort तक की कहानी 🏰 | Mumbai History #Shorts",
+          "channel": "SWAD SAFAR SANGEET",
+          "channel_url": "https://www.youtube.com/@SwadSafarSangeet",
+          "duration": "1:00",
+          "duration_seconds": 60,
+          "views": 27160,
+          "published": "2026-10-25",
+          "animation_format": "AI-style animated historical Short (Hindi)",
+          "relevance": "History of Bandra from the Portuguese era to Bandra Fort and the Mahim Causeway (video description); covers Bandra broadly, not only the fort.",
+          "verified_on": "2026-12-20"
+        },
+        {
+          "id": "urcIx-97obE",
+          "url": "https://www.youtube.com/watch?v=urcIx-97obE",
+          "thumbnail_url": "https://i.ytimg.com/vi/urcIx-97obE/hqdefault.jpg",
+          "title": "Bandra Fort Ka Aakhri Pehredaar 😱 | Mumbai Horror Story | बांद्रा का रहस्य  #bandra #mumbaihorror",
+          "channel": "Koihaiwaha💀",
+          "channel_url": "https://www.youtube.com/@koihaiwahaa",
+          "duration": "1:53",
+          "duration_seconds": 113,
+          "views": 45,
+          "published": "2026-12-05",
+          "animation_format": "2D cartoon animated short (fiction/horror)",
+          "relevance": "Fictional horror story set at Bandra Fort (a Portuguese soldier's ghost); not historical.",
+          "verified_on": "2026-12-20"
+        },
+        {
+          "id": "JH0vWORV6lo",
+          "url": "https://www.youtube.com/watch?v=JH0vWORV6lo",
+          "thumbnail_url": "https://i.ytimg.com/vi/JH0vWORV6lo/hqdefault.jpg",
+          "title": "बांद्रा फोर्ट का भूतिया आईएएस ऑफिसर! | IAS Officer | Bandra Fort Horror | SSF Hindi",
+          "channel": "SpookySpooky Friday",
+          "channel_url": "https://www.youtube.com/@SpookySpookyFriday",
+          "duration": "4:43",
+          "duration_seconds": 283,
+          "views": 3071,
+          "published": "2026-08-07",
+          "animation_format": "2D cartoon animated horror story (fiction)",
+          "relevance": "Fictional horror story about an IAS officer's ghost at Bandra Fort; not historical.",
+          "verified_on": "2026-12-20"
+        }
+      ],
+      "source_websites": [
+        {
+          "title": "Castella de Aguada",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Castella_de_Aguada",
+          "supports": "Also known as Bandra Fort; built by the Portuguese in 1640 as a watchtower overlooking Mahim Bay and the Arabian Sea; guarded the northern sea route into Mumbai Harbour; equipped with cannons; a freshwater spring gave the fort its name; Marathas invaded the island in 1739 and ruled until 1774; owned by the Archaeological Survey of India and conserved with the Bandra Bandstand Residents' Trust."
+        },
+        {
+          "title": "Revisiting the forgotten forts – Part I: Castella de Aguada",
+          "publisher": "The Indian Express",
+          "url": "https://indianexpress.com/article/cities/mumbai/revisiting-the-forgotten-forts-part-i-castella-de-aguada-history-of-the-grand-ruins-in-bandra-most-mumbaikars-are-oblivious-to/",
+          "supports": "Article dated 16 November 2015; plaque at the site states the Portuguese built the fort in 1640 as an outpost at the southernmost tip of the mainland; freshwater springs nearby served passing ships; site maintained by the Bandra Bandstand Residents Trust."
+        }
+      ],
+      "verification_notes": [
+        "Confirmed by sources: built by the Portuguese in 1640 as a watchtower/outpost guarding Mahim Bay and the harbour approach; alternate name Castella de Aguada; freshwater spring origin of the name; Maratha invasion/rule from 1739 to 1774 (Wikipedia), consistent with the app's 1739 timeline entry.",
+        "No dedicated historical animation about Bandra Fort was found from an official, travel or established animation channel. The verified animation links are one AI-style animated history Short about Bandra (covering Bandra Fort) and two animated horror stories explicitly labelled as fiction; the two fictional stories are not educational sources.",
+        "Several non-animated Bandra Fort results were checked and excluded, including 'The Story Of Bandra Fort' (Spark Live, live-action footage), Movies Loop and G Media Today vlogs, and Whack/Bandra Fort walkthroughs."
+      ]
+    }
+  ]
+}

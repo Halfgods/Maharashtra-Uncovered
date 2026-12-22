@@ -2,37 +2,34 @@ import 'package:material_ui/material_ui.dart';
 import 'package:maharashtra_uncovered/core/data/heritage_data.dart';
 import 'package:maharashtra_uncovered/core/theme/app_theme.dart';
 import 'package:maharashtra_uncovered/core/widgets/circle_icon_button.dart';
+import 'package:maharashtra_uncovered/core/widgets/place_image.dart';
 import 'package:maharashtra_uncovered/core/widgets/pill_tabs.dart';
+import 'package:maharashtra_uncovered/features/facts/facts_explorer_screen.dart';
 import 'package:maharashtra_uncovered/features/hidden/hidden_around_you_screen.dart';
+import 'package:maharashtra_uncovered/features/stories/model_3d_viewer_screen.dart';
+import 'package:maharashtra_uncovered/features/stories/story_audio_player.dart';
+import 'package:maharashtra_uncovered/features/stories/story_video_view.dart';
+import 'package:maharashtra_uncovered/features/stories/then_now_compare.dart';
 
 const double _heroHeight = 330;
 const double _sheetTop = 304;
 const double _heroTextBottom = 44;
 
-const List<double> _grayscaleMatrix = <double>[
-  0.2126, 0.7152, 0.0722, 0, 0, //
-  0.2126, 0.7152, 0.0722, 0, 0, //
-  0.2126, 0.7152, 0.0722, 0, 0, //
-  0, 0, 0, 1, 0, //
-];
-
-Widget _coverImage(String path) => Image.asset(
-  path,
-  fit: BoxFit.cover,
-  errorBuilder: (_, _, _) => const ColoredBox(color: AppColors.border),
-);
-
-Widget _grayscale(Widget child) => ColorFiltered(
-  colorFilter: const ColorFilter.matrix(_grayscaleMatrix),
-  child: child,
-);
+Widget _coverImage(String path) => PlaceImage(path);
 
 /// Story detail for a heritage place: hero image, story, timeline,
 /// then-vs-now comparison and facts.
 class StoryDetailScreen extends StatefulWidget {
-  const StoryDetailScreen({super.key, this.place = gatewayPlace});
+  const StoryDetailScreen({
+    super.key,
+    required this.place,
+    this.autoPlayAudio = false,
+    this.factLoader,
+  });
 
   final HeritagePlace place;
+  final bool autoPlayAudio;
+  final FactLoader? factLoader;
 
   @override
   State<StoryDetailScreen> createState() => _StoryDetailScreenState();
@@ -58,20 +55,17 @@ class _StoryDetailScreenState extends State<StoryDetailScreen> {
     }
   }
 
-  void _showVideoMessage() {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        const SnackBar(
-          duration: Duration(seconds: 2),
-          content: Text('Story video coming soon'),
-        ),
-      );
-  }
-
   void _openNearby() {
     Navigator.of(context).push(
       MaterialPageRoute<void>(builder: (_) => const HiddenAroundYouScreen()),
+    );
+  }
+
+  void _open3D(HeritagePlace place) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => Model3DViewerScreen(place: place),
+      ),
     );
   }
 
@@ -88,7 +82,10 @@ class _StoryDetailScreenState extends State<StoryDetailScreen> {
             left: 0,
             right: 0,
             height: _heroHeight,
-            child: _Hero(place: place),
+            child: _Hero(
+              place: place,
+              onOpen3D: place.model3dUrl.isEmpty ? null : () => _open3D(place),
+            ),
           ),
           Positioned(
             top: _sheetTop,
@@ -146,7 +143,13 @@ class _StoryDetailScreenState extends State<StoryDetailScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (place.description.trim().isNotEmpty)
+        StoryAudioPlayerCard(
+          key: ValueKey('audio-${place.id}'),
+          place: place,
+          autoPlay: widget.autoPlayAudio,
+        ),
+        if (place.description.trim().isNotEmpty) ...[
+          const SizedBox(height: 16),
           Text(
             place.description,
             style: AppText.body(
@@ -155,9 +158,14 @@ class _StoryDetailScreenState extends State<StoryDetailScreen> {
               height: 1.6,
             ),
           ),
-        if (videoImage.isNotEmpty) ...[
+        ],
+        if (place.videoUrl.isNotEmpty && videoImage.isNotEmpty) ...[
           const SizedBox(height: 16),
-          _VideoCard(image: videoImage, onTap: _showVideoMessage),
+          StoryVideoView(
+            videoUrl: place.videoUrl,
+            image: videoImage,
+            title: place.name,
+          ),
         ],
         if (place.didYouKnow.trim().isNotEmpty) ...[
           const SizedBox(height: 16),
@@ -206,84 +214,76 @@ class _StoryDetailScreenState extends State<StoryDetailScreen> {
   }
 
   Widget _buildThenNow(HeritagePlace place) {
-    if (place.thenNow.trim().isEmpty) {
+    final hasArchive = place.archiveImage.isNotEmpty;
+    final description = place.thenNow.trim();
+    if (description.isEmpty && !hasArchive) {
       return Text(
         'Then vs Now coming soon.',
         style: AppText.body(size: 13.5, color: AppColors.textMuted),
       );
     }
-    final thenImage = place.archiveImage.isNotEmpty
-        ? place.archiveImage
-        : place.image;
+    final thenImage = hasArchive ? place.archiveImage : place.image;
+    final nowImage = place.image.isNotEmpty ? place.image : thenImage;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (hasArchive && nowImage.isNotEmpty) ...[
+          ThenNowCompare(thenImage: thenImage, nowImage: nowImage),
+          const SizedBox(height: 18),
+          Text(
+            'THEN  →  NOW',
+            style: AppText.body(
+              size: 11,
+              weight: FontWeight.w700,
+              color: AppColors.maroon,
+              letterSpacing: 1.6,
+            ),
+          ),
+          const SizedBox(height: 6),
+        ],
         Text(
-          place.thenNow,
-          style: AppText.body(
-            size: 13.5,
-            color: AppColors.textPrimary,
-            height: 1.55,
+          place.name,
+          style: AppText.heading(
+            size: 24,
+            weight: FontWeight.w700,
+            height: 1.18,
           ),
         ),
-        if (thenImage.isNotEmpty || place.image.isNotEmpty) ...[
-          const SizedBox(height: 14),
-          Row(
-            children: [
-              Expanded(
-                child: _CompareImage(
-                  image: thenImage.isNotEmpty ? thenImage : place.image,
-                  label: 'Then',
-                  grayscale: true,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: _CompareImage(
-                  image: place.image.isNotEmpty ? place.image : thenImage,
-                  label: 'Now',
-                ),
-              ),
-            ],
+        if (description.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          Text(
+            description,
+            style: AppText.body(
+              size: 13.5,
+              color: AppColors.textPrimary,
+              height: 1.6,
+            ),
           ),
         ],
-      ],
-    );
-  }
-
-  Widget _buildFacts(HeritagePlace place) {
-    if (place.facts.isEmpty) {
-      return Text(
-        'Facts coming soon.',
-        style: AppText.body(size: 13.5, color: AppColors.textMuted),
-      );
-    }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (var i = 0; i < place.facts.length; i++)
-          Padding(
-            padding: EdgeInsets.only(
-              bottom: i == place.facts.length - 1 ? 0 : 12,
+        if (hasArchive && nowImage.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: AppColors.creamSoft,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: AppColors.border),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Padding(
-                  padding: EdgeInsets.only(top: 4),
-                  child: Icon(
-                    Icons.auto_awesome_rounded,
-                    size: 13,
-                    color: AppColors.gold,
-                  ),
+                const Icon(
+                  Icons.info_outline_rounded,
+                  size: 16,
+                  color: AppColors.gold,
                 ),
-                const SizedBox(width: 9),
+                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    place.facts[i],
+                    'Archival and present-day photographs can differ in angle, season and quality.',
                     style: AppText.body(
-                      size: 13.5,
-                      color: AppColors.textPrimary,
+                      size: 11.5,
+                      color: AppColors.textMuted,
                       height: 1.45,
                     ),
                   ),
@@ -291,15 +291,66 @@ class _StoryDetailScreenState extends State<StoryDetailScreen> {
               ],
             ),
           ),
+          const SizedBox(height: 14),
+          OutlinedButton.icon(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => ThenNowFullscreenScreen(
+                  title: place.name,
+                  thenImage: thenImage,
+                  nowImage: nowImage,
+                  description: description,
+                ),
+              ),
+            ),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppColors.maroon,
+              side: const BorderSide(color: AppColors.border),
+              minimumSize: const Size.fromHeight(48),
+              shape: const StadiumBorder(),
+            ),
+            icon: const Icon(Icons.fullscreen_rounded, size: 18),
+            label: const Text('Open full screen'),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildFacts(HeritagePlace place) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (place.facts.isNotEmpty) ...[
+          Text(
+            'Quick facts',
+            style: AppText.heading(size: 17, weight: FontWeight.w700),
+          ),
+          const SizedBox(height: 10),
+          for (final fact in place.facts) _LocalFactCard(text: fact),
+          const SizedBox(height: 14),
+        ],
+        Text(
+          'Ask the AI guide',
+          style: AppText.heading(size: 17, weight: FontWeight.w700),
+        ),
+        const SizedBox(height: 3),
+        Text(
+          'Explore deeper history, legends and clickable sources.',
+          style: AppText.body(size: 12, color: AppColors.textMuted),
+        ),
+        const SizedBox(height: 12),
+        FactExplorerPanel(initialQuery: place.name, loader: widget.factLoader),
       ],
     );
   }
 }
 
 class _Hero extends StatelessWidget {
-  const _Hero({required this.place});
+  const _Hero({required this.place, this.onOpen3D});
 
   final HeritagePlace place;
+  final VoidCallback? onOpen3D;
 
   @override
   Widget build(BuildContext context) {
@@ -338,7 +389,19 @@ class _Hero extends StatelessWidget {
                       tooltip: 'Back',
                       onPressed: () => Navigator.of(context).maybePop(),
                     ),
-                    const BookmarkButton(),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (onOpen3D != null) ...[
+                          _Model3DButton(
+                            placeName: place.name,
+                            onTap: onOpen3D!,
+                          ),
+                          const SizedBox(width: 8),
+                        ],
+                        const BookmarkButton(),
+                      ],
+                    ),
                   ],
                 ),
               ],
@@ -409,95 +472,116 @@ class _Hero extends StatelessWidget {
   }
 }
 
-class _VideoCard extends StatelessWidget {
-  const _VideoCard({required this.image, required this.onTap});
+/// Frosted "3D" pill shown on hero images that have a Sketchfab model.
+class _Model3DButton extends StatelessWidget {
+  const _Model3DButton({required this.placeName, required this.onTap});
 
-  final String image;
+  final String placeName;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(16),
-      child: Material(
-        color: AppColors.cream,
-        child: InkWell(
-          onTap: onTap,
-          child: SizedBox(
-            height: 160,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                _grayscale(_coverImage(image)),
-                const DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [Color(0x142B211D), Color(0x522B211D)],
-                    ),
-                  ),
-                ),
-                Center(
-                  child: Container(
-                    width: 48,
-                    height: 48,
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.shadow,
-                          blurRadius: 12,
-                          offset: Offset(0, 4),
-                        ),
-                      ],
-                    ),
-                    child: const Icon(
-                      Icons.play_arrow_rounded,
-                      size: 28,
+    return Tooltip(
+      message: 'View $placeName in 3D',
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: const Color(0xF2FFFFFF),
+          borderRadius: BorderRadius.circular(21),
+          boxShadow: const [
+            BoxShadow(
+              color: AppColors.shadow,
+              blurRadius: 12,
+              offset: Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Material(
+          color: Colors.transparent,
+          shape: const StadiumBorder(),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: SizedBox(
+              height: 42,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.threed_rotation,
+                      size: 18,
                       color: AppColors.maroon,
                     ),
-                  ),
+                    const SizedBox(width: 5),
+                    Text(
+                      '3D',
+                      style: AppText.body(
+                        size: 13,
+                        weight: FontWeight.w700,
+                        color: AppColors.maroon,
+                        height: 1.1,
+                      ),
+                    ),
+                  ],
                 ),
-                Positioned(
-                  right: 10,
-                  bottom: 10,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 7,
-                    ),
-                    decoration: const BoxDecoration(
-                      color: Color(0xD92B211D),
-                      borderRadius: BorderRadius.all(Radius.circular(20)),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          'Watch Story',
-                          style: AppText.body(
-                            size: 11.5,
-                            weight: FontWeight.w600,
-                            color: Colors.white,
-                            height: 1.2,
-                          ),
-                        ),
-                        const SizedBox(width: 4),
-                        const Icon(
-                          Icons.play_arrow_rounded,
-                          size: 14,
-                          color: Colors.white,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _LocalFactCard extends StatelessWidget {
+  const _LocalFactCard({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.all(13),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFFFBF1E4), Color(0xFFF6E8E8)],
+        ),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 30,
+            height: 30,
+            decoration: const BoxDecoration(
+              color: Color(0xFFFFF8ED),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              Icons.lightbulb_outline_rounded,
+              size: 16,
+              color: AppColors.gold,
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              text,
+              style: AppText.body(
+                size: 13.5,
+                weight: FontWeight.w500,
+                color: AppColors.textPrimary,
+                height: 1.45,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -643,68 +727,6 @@ class _TimelineTile extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _CompareImage extends StatelessWidget {
-  const _CompareImage({
-    required this.image,
-    required this.label,
-    this.grayscale = false,
-  });
-
-  final String image;
-  final String label;
-  final bool grayscale;
-
-  @override
-  Widget build(BuildContext context) {
-    final picture = _coverImage(image);
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(14),
-      child: SizedBox(
-        height: 120,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            if (grayscale) _grayscale(picture) else picture,
-            const DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Colors.transparent, Color(0x802B211D)],
-                  stops: [0.45, 1],
-                ),
-              ),
-            ),
-            Positioned(
-              left: 8,
-              bottom: 8,
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4,
-                ),
-                decoration: const BoxDecoration(
-                  color: Color(0xCC2B211D),
-                  borderRadius: BorderRadius.all(Radius.circular(16)),
-                ),
-                child: Text(
-                  label,
-                  style: AppText.body(
-                    size: 11,
-                    weight: FontWeight.w600,
-                    color: Colors.white,
-                    height: 1.2,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

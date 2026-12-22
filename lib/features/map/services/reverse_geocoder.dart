@@ -56,9 +56,8 @@ class ReverseGeocoder {
   }
 
   double _metersBetween(LatLng a, LatLng b) {
-    final dx = (b.longitude - a.longitude) *
-        111320 *
-        cos(a.latitude * pi / 180);
+    final dx =
+        (b.longitude - a.longitude) * 111320 * cos(a.latitude * pi / 180);
     final dy = (b.latitude - a.latitude) * 111320;
     return sqrt(dx * dx + dy * dy);
   }

@@ -1,8 +1,12 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:geolocator/geolocator.dart';
 import 'package:maharashtra_uncovered/core/data/heritage_data.dart';
+import 'package:maharashtra_uncovered/core/data/heritage_sites_loader.dart';
 import 'package:maharashtra_uncovered/core/theme/app_theme.dart';
+import 'package:maharashtra_uncovered/core/widgets/place_image.dart';
 import 'package:maharashtra_uncovered/core/widgets/circle_icon_button.dart';
+import 'package:maharashtra_uncovered/features/map/distance_label.dart';
 import 'package:maharashtra_uncovered/features/map/map_styles.dart';
 import 'package:maharashtra_uncovered/features/map/services/reverse_geocoder.dart';
 import 'package:maharashtra_uncovered/features/map/widgets/map_spot_card.dart';
@@ -41,6 +45,9 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
   bool _addingMarkers = false;
   bool _showList = false;
   HeritagePlace _selectedPlace = gatewayPlace;
+  List<HeritagePlace> _places = mapPlaces;
+  late Future<void> _sitesLoaded;
+  bool _styleLoaded = false;
   String? _address;
   bool _addressLoading = false;
   int _addressRequestId = 0;
@@ -49,13 +56,25 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _sitesLoaded = _loadSites();
     _requestLocationPermission();
+  }
+
+  Future<void> _loadSites() async {
+    try {
+      final sites = await loadHeritageSites();
+      if (!mounted || sites.isEmpty) return;
+      setState(() => _places = sites);
+      if (_styleLoaded) await _addPlaceMarkers();
+    } catch (error) {
+      debugPrint('Could not load heritage sites: $error');
+    }
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    _controller?.onCircleTapped.remove(_onCircleTapped);
+    _controller?.onSymbolTapped.remove(_onSymbolTapped);
     super.dispose();
   }
 
@@ -143,12 +162,13 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
 
   void _onMapCreated(MapLibreMapController controller) {
     _controller = controller;
-    controller.onCircleTapped.add(_onCircleTapped);
+    controller.onSymbolTapped.add(_onSymbolTapped);
   }
 
   Future<void> _onStyleLoaded() async {
     final controller = _controller;
     if (controller == null) return;
+    _styleLoaded = true;
     if (kIsWeb) {
       try {
         if (_is3D) {
@@ -185,6 +205,7 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
         debugPrint('Web map style setup failed: $error');
       }
     }
+    await _sitesLoaded;
     await _addPlaceMarkers();
     if (_applyModeCameraOnStyleLoad) {
       _applyModeCameraOnStyleLoad = false;
@@ -197,23 +218,29 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
     if (controller == null || _addingMarkers) return;
     _addingMarkers = true;
     try {
-      await controller.addCircles(
+      final iconPaths = {
+        for (final place in _places) iconAssetForCategory(place.category),
+      };
+      for (final path in iconPaths) {
+        final bytes = await rootBundle.load(path);
+        await controller.addImage(path, bytes.buffer.asUint8List(), false, 3);
+      }
+      await controller.addSymbols(
         [
-          for (final place in mapPlaces)
-            CircleOptions(
+          for (final place in _places)
+            SymbolOptions(
               geometry: LatLng(place.latitude, place.longitude),
-              circleColor: _hexColor(colorForCategory(place.category)),
-              circleRadius: 10,
-              circleStrokeColor: '#FFFFFF',
-              circleStrokeWidth: 3,
-              circleOpacity: 0.95,
-              circleStrokeOpacity: 1,
+              iconImage: iconAssetForCategory(place.category),
+              iconSize: 0.8,
+              iconAnchor: 'bottom',
             ),
         ],
         [
-          for (final place in mapPlaces) {'placeId': place.id},
+          for (final place in _places) {'placeId': place.id},
         ],
       );
+      await controller.setSymbolIconAllowOverlap(true);
+      await controller.setSymbolIconIgnorePlacement(true);
     } catch (error) {
       debugPrint('Could not add place markers: $error');
     } finally {
@@ -221,18 +248,26 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
     }
   }
 
-  String _hexColor(Color color) {
-    final rgb = color.toARGB32() & 0xFFFFFF;
-    return '#${rgb.toRadixString(16).padLeft(6, '0').toUpperCase()}';
-  }
-
-  void _onCircleTapped(Circle circle) {
-    final place = _placeById(circle.data?['placeId']);
+  void _onSymbolTapped(Symbol symbol) {
+    final place = _placeById(symbol.data?['placeId']);
     if (place != null) _selectPlace(place);
   }
 
+  String? _distanceTo(HeritagePlace place) {
+    final position = _location?.position;
+    if (position == null) return null;
+    return formatDistance(
+      Geolocator.distanceBetween(
+        position.latitude,
+        position.longitude,
+        place.latitude,
+        place.longitude,
+      ),
+    );
+  }
+
   HeritagePlace? _placeById(Object? id) {
-    for (final place in mapPlaces) {
+    for (final place in _places) {
       if (place.id == id) return place;
     }
     return null;
@@ -389,62 +424,7 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      builder: (context) => SafeArea(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.sizeOf(context).height * 0.6,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
-                child: Text('Search places', style: AppText.heading(size: 20)),
-              ),
-              Flexible(
-                child: ListView.separated(
-                  shrinkWrap: true,
-                  padding: const EdgeInsets.only(bottom: 12),
-                  itemCount: mapPlaces.length,
-                  separatorBuilder: (_, _) =>
-                      const Divider(indent: 20, endIndent: 20),
-                  itemBuilder: (context, index) {
-                    final place = mapPlaces[index];
-                    return ListTile(
-                      onTap: () => Navigator.of(context).pop(place),
-                      leading: ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: Image.asset(
-                          place.image,
-                          width: 48,
-                          height: 48,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                      title: Text(
-                        place.name,
-                        style: AppText.body(size: 14, weight: FontWeight.w600),
-                      ),
-                      subtitle: Text(
-                        place.locationWithDistance,
-                        style: AppText.body(
-                          size: 12,
-                          color: AppColors.textMuted,
-                        ),
-                      ),
-                      trailing: const Icon(
-                        Icons.chevron_right_rounded,
-                        color: AppColors.maroon,
-                      ),
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+      builder: (context) => _MapSearchSheet(places: _places),
     );
     if (selected != null && mounted) _selectPlace(selected);
   }
@@ -540,7 +520,11 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
         borderRadius: BorderRadius.circular(28),
         border: Border.all(color: AppColors.border),
         boxShadow: const [
-          BoxShadow(color: AppColors.shadow, blurRadius: 12, offset: Offset(0, 4)),
+          BoxShadow(
+            color: AppColors.shadow,
+            blurRadius: 12,
+            offset: Offset(0, 4),
+          ),
         ],
       ),
       child: Row(
@@ -655,10 +639,10 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
           clipBehavior: Clip.antiAlias,
           child: ListView.separated(
             padding: const EdgeInsets.all(12),
-            itemCount: mapPlaces.length,
+            itemCount: _places.length,
             separatorBuilder: (_, _) => const SizedBox(height: 10),
             itemBuilder: (context, index) {
-              final place = mapPlaces[index];
+              final place = _places[index];
               return _buildListTile(place);
             },
           ),
@@ -681,12 +665,7 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(12),
-                child: Image.asset(
-                  place.image,
-                  width: 56,
-                  height: 56,
-                  fit: BoxFit.cover,
-                ),
+                child: PlaceImage(place.image, width: 56, height: 56),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -749,7 +728,133 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
             MapSpotCard(
               key: ValueKey(_selectedPlace.id),
               place: _selectedPlace,
+              distance: _distanceTo(_selectedPlace),
               onTap: () => _openStory(_selectedPlace),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MapSearchSheet extends StatefulWidget {
+  const _MapSearchSheet({required this.places});
+
+  final List<HeritagePlace> places;
+
+  @override
+  State<_MapSearchSheet> createState() => _MapSearchSheetState();
+}
+
+class _MapSearchSheetState extends State<_MapSearchSheet> {
+  String _query = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final query = _query.trim().toLowerCase();
+    final filtered = [
+      for (final place in widget.places)
+        if (query.isEmpty ||
+            place.name.toLowerCase().contains(query) ||
+            place.category.toLowerCase().contains(query))
+          place,
+    ];
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(
+          20,
+          16,
+          20,
+          12 + MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Search places',
+                    style: AppText.heading(size: 20),
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Close',
+                  onPressed: () => Navigator.of(context).pop(),
+                  icon: const Icon(Icons.close_rounded),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              autofocus: true,
+              onChanged: (value) => setState(() => _query = value),
+              decoration: const InputDecoration(
+                hintText: 'Search by place or category...',
+                prefixIcon: Icon(Icons.search_rounded, size: 20),
+              ),
+            ),
+            const SizedBox(height: 10),
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                maxHeight: MediaQuery.sizeOf(context).height * 0.55,
+              ),
+              child: filtered.isEmpty
+                  ? Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 28),
+                      child: Text(
+                        'No places match your search.',
+                        textAlign: TextAlign.center,
+                        style: AppText.body(
+                          size: 13,
+                          color: AppColors.textMuted,
+                        ),
+                      ),
+                    )
+                  : ListView.separated(
+                      shrinkWrap: true,
+                      padding: const EdgeInsets.only(bottom: 4),
+                      itemCount: filtered.length,
+                      separatorBuilder: (_, _) =>
+                          const Divider(indent: 4, endIndent: 4),
+                      itemBuilder: (context, index) {
+                        final place = filtered[index];
+                        return ListTile(
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 4,
+                          ),
+                          onTap: () => Navigator.of(context).pop(place),
+                          leading: PlaceImage(
+                            place.image,
+                            width: 46,
+                            height: 46,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          title: Text(
+                            place.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppText.body(
+                              size: 14,
+                              weight: FontWeight.w600,
+                            ),
+                          ),
+                          subtitle: Text(
+                            '${place.category} • ${place.location}',
+                            style: AppText.body(
+                              size: 11.5,
+                              color: AppColors.textMuted,
+                            ),
+                          ),
+                          trailing: const Icon(
+                            Icons.chevron_right_rounded,
+                            color: AppColors.maroon,
+                          ),
+                        );
+                      },
+                    ),
             ),
           ],
         ),

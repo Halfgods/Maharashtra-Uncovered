@@ -33,9 +33,7 @@ void main() {
     expect(openedSettings, isTrue);
   });
 
-  testWidgets('permission states offer allow or open settings', (
-    tester,
-  ) async {
+  testWidgets('permission states offer allow or open settings', (tester) async {
     var requested = false;
     var opened = false;
     await tester.pumpWidget(
@@ -84,9 +82,7 @@ void main() {
     expect(opened, isTrue);
   });
 
-  testWidgets('shows accuracy area and address once located', (
-    tester,
-  ) async {
+  testWidgets('shows accuracy area and address once located', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.light,

@@ -38,4 +38,22 @@ void main() {
     await tester.tap(find.text('Gateway of India'));
     expect(tapped, isTrue);
   });
+
+  testWidgets('shows the live distance when provided', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: Scaffold(
+          body: MapSpotCard(
+            place: gatewayPlace,
+            distance: '18.4 km',
+            onTap: () {},
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.text('Mumbai • 18.4 km'), findsOneWidget);
+  });
 }

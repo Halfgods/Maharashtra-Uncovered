@@ -31,7 +31,10 @@ void main() {
     expect(find.text('Guest Explorer'), findsOneWidget);
     expect(find.text('EXPLORE'), findsOneWidget);
     expect(find.text('Hidden Around You'), findsOneWidget);
+    expect(find.text('Heritage Facts'), findsOneWidget);
     expect(find.text('Contribute'), findsOneWidget);
+    expect(find.text('Visitor Voices'), findsOneWidget);
+    expect(find.text('Service status'), findsOneWidget);
     expect(find.text('Saved Stories'), findsOneWidget);
     expect(find.text('About'), findsOneWidget);
   });

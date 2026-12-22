@@ -26,7 +26,7 @@ class _AppShellState extends State<AppShell> {
       body: IndexedStack(
         index: _tab,
         children: [
-          HomeScreen(onSeeAll: () => _selectTab(2)),
+          const HomeScreen(),
           const MapPage(),
           const StoriesScreen(),
           const MoreScreen(),

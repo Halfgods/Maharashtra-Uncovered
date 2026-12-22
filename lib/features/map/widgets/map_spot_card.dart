@@ -1,12 +1,19 @@
 import 'package:maharashtra_uncovered/core/data/heritage_data.dart';
 import 'package:maharashtra_uncovered/core/theme/app_theme.dart';
+import 'package:maharashtra_uncovered/core/widgets/place_image.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MapSpotCard extends StatelessWidget {
-  const MapSpotCard({super.key, required this.place, required this.onTap});
+  const MapSpotCard({
+    super.key,
+    required this.place,
+    required this.onTap,
+    this.distance,
+  });
 
   final HeritagePlace place;
   final VoidCallback onTap;
+  final String? distance;
 
   @override
   Widget build(BuildContext context) {
@@ -35,12 +42,7 @@ class MapSpotCard extends StatelessWidget {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(16),
-                  child: Image.asset(
-                    place.image,
-                    width: 104,
-                    height: 104,
-                    fit: BoxFit.cover,
-                  ),
+                  child: PlaceImage(place.image, width: 104, height: 104),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -52,11 +54,18 @@ class MapSpotCard extends StatelessWidget {
                         place.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppText.heading(size: 16.5, weight: FontWeight.w700),
+                        style: AppText.heading(
+                          size: 16.5,
+                          weight: FontWeight.w700,
+                        ),
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        place.locationWithDistance,
+                        distance == null
+                            ? place.locationWithDistance
+                            : place.location.isEmpty
+                            ? distance!
+                            : '${place.location} • $distance',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppText.body(

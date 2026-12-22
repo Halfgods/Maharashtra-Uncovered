@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:maharashtra_uncovered/core/data/heritage_data.dart';
 import 'package:maharashtra_uncovered/core/theme/app_theme.dart';
 import 'package:maharashtra_uncovered/features/contribute/contribute_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,12 +12,16 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(
-      MaterialApp(theme: AppTheme.light, home: const ContributeScreen()),
+      MaterialApp(
+        theme: AppTheme.light,
+        home: ContributeScreen(placesLoader: () async => mapPlaces),
+      ),
     );
+    await tester.pump();
     await tester.pump();
   }
 
-  testWidgets('renders the contribute content and options', (tester) async {
+  testWidgets('renders the real contribution form sections', (tester) async {
     await pumpScreen(tester);
 
     expect(find.text('Contribute'), findsOneWidget);
@@ -25,29 +30,55 @@ void main() {
       find.text('Help us uncover more hidden stories of Maharashtra!'),
       findsOneWidget,
     );
-    expect(find.text('Add a New Location'), findsOneWidget);
-    expect(find.text('Share an Old Photo'), findsOneWidget);
-    expect(find.text('Tell a Local Story'), findsOneWidget);
+    expect(find.text('About you'), findsOneWidget);
+    expect(find.text('Heritage site'), findsOneWidget);
+    expect(find.text('Your experience'), findsOneWidget);
+    expect(find.text('Photo or video'), findsOneWidget);
     expect(find.text('Submit Contribution'), findsOneWidget);
+    expect(find.textContaining('automatically checked'), findsOneWidget);
   });
 
-  testWidgets('submit shows a snack bar for the selected option', (
+  testWidgets('validates required fields and email before submitting', (
     tester,
   ) async {
     await pumpScreen(tester);
 
-    await tester.tap(find.text('Share an Old Photo'));
-    await tester.pump();
     await tester.tap(find.text('Submit Contribution'));
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.textContaining('has been received'), findsOneWidget);
-    expect(find.textContaining('Share an Old Photo'), findsWidgets);
+    expect(find.text('Please enter your name.'), findsOneWidget);
+    expect(find.text('Please enter your email.'), findsOneWidget);
+    expect(find.text('Please share your experience.'), findsOneWidget);
+    expect(find.text('Add a photo or video of the site.'), findsOneWidget);
 
-    // Drain the snack bar's auto-dismiss timer.
-    await tester.pump(const Duration(seconds: 5));
-    await tester.pump(const Duration(milliseconds: 300));
+    await tester.enterText(find.byType(TextFormField).at(1), 'not-an-email');
+    await tester.tap(find.text('Submit Contribution'));
+    await tester.pump();
+
+    expect(find.text('Enter a valid email address.'), findsOneWidget);
+  });
+
+  testWidgets('site picker searches and selects a heritage site', (
+    tester,
+  ) async {
+    await pumpScreen(tester);
+
+    await tester.tap(find.text('Select a heritage site'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Select a heritage site'), findsWidgets);
+    expect(find.text('Raigad Fort'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField).last, 'Kanheri');
+    await tester.pump();
+    expect(find.text('Kanheri Caves'), findsOneWidget);
+    expect(find.text('Raigad Fort'), findsNothing);
+
+    await tester.tap(find.text('Kanheri Caves'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Kanheri Caves'), findsOneWidget);
+    expect(find.textContaining('Historical Site'), findsOneWidget);
   });
 
   testWidgets('back button is available', (tester) async {

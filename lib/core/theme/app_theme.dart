@@ -53,18 +53,19 @@ abstract final class AppText {
 
 abstract final class AppTheme {
   static ThemeData get light {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: AppColors.maroon,
-      brightness: Brightness.light,
-    ).copyWith(
-      primary: AppColors.maroon,
-      onPrimary: Colors.white,
-      secondary: AppColors.gold,
-      onSecondary: AppColors.textPrimary,
-      surface: AppColors.surface,
-      onSurface: AppColors.textPrimary,
-      error: const Color(0xFFB3261E),
-    );
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: AppColors.maroon,
+          brightness: Brightness.light,
+        ).copyWith(
+          primary: AppColors.maroon,
+          onPrimary: Colors.white,
+          secondary: AppColors.gold,
+          onSecondary: AppColors.textPrimary,
+          surface: AppColors.surface,
+          onSurface: AppColors.textPrimary,
+          error: const Color(0xFFB3261E),
+        );
 
     final baseText = Typography.material2021().black.apply(
       fontFamily: AppText.sans,
@@ -124,7 +125,10 @@ abstract final class AppTheme {
         fillColor: AppColors.surface,
         hintStyle: AppText.body(size: 14, color: AppColors.textMuted),
         prefixIconColor: AppColors.maroon,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 18,
+          vertical: 14,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(28),
           borderSide: BorderSide.none,

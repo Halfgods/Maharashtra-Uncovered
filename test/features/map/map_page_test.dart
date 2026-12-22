@@ -31,24 +31,23 @@ void main() {
     expect(find.text('2D'), findsOneWidget);
   });
 
-  testWidgets('phone layout shows spot card and recenter button without overflow', (
-    tester,
-  ) async {
-    usePhoneViewport(tester);
-    await pumpMapPage(tester);
+  testWidgets(
+    'phone layout shows spot card and recenter button without overflow',
+    (tester) async {
+      usePhoneViewport(tester);
+      await pumpMapPage(tester);
 
-    expect(tester.takeException(), isNull);
-    expect(find.text('Gateway of India'), findsOneWidget);
-    expect(find.text('Mumbai • 2.8 km'), findsOneWidget);
-    expect(find.byTooltip('Show my area'), findsOneWidget);
-    expect(find.text('Location permission needed'), findsOneWidget);
-    expect(find.text('3D'), findsOneWidget);
-    expect(find.text('2D'), findsOneWidget);
-  });
+      expect(tester.takeException(), isNull);
+      expect(find.text('Gateway of India'), findsOneWidget);
+      expect(find.text('Mumbai • 2.8 km'), findsOneWidget);
+      expect(find.byTooltip('Show my area'), findsOneWidget);
+      expect(find.text('Location permission needed'), findsOneWidget);
+      expect(find.text('3D'), findsOneWidget);
+      expect(find.text('2D'), findsOneWidget);
+    },
+  );
 
-  testWidgets('list toggle shows map places and Map closes it', (
-    tester,
-  ) async {
+  testWidgets('list toggle shows map places and Map closes it', (tester) async {
     usePhoneViewport(tester);
     await pumpMapPage(tester);
 

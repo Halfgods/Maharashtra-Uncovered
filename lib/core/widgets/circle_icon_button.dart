@@ -29,7 +29,11 @@ class CircleIconButton extends StatelessWidget {
         color: background,
         shape: BoxShape.circle,
         boxShadow: const [
-          BoxShadow(color: AppColors.shadow, blurRadius: 12, offset: Offset(0, 4)),
+          BoxShadow(
+            color: AppColors.shadow,
+            blurRadius: 12,
+            offset: Offset(0, 4),
+          ),
         ],
       ),
       child: Material(
@@ -52,7 +56,11 @@ class CircleIconButton extends StatelessWidget {
 
 /// Bookmark toggle shown in the top-right corner of detail screens.
 class BookmarkButton extends StatefulWidget {
-  const BookmarkButton({super.key, this.initiallySaved = false, this.size = 42});
+  const BookmarkButton({
+    super.key,
+    this.initiallySaved = false,
+    this.size = 42,
+  });
 
   final bool initiallySaved;
   final double size;
@@ -78,7 +86,9 @@ class _BookmarkButtonState extends State<BookmarkButton> {
           ..showSnackBar(
             SnackBar(
               duration: const Duration(seconds: 1),
-              content: Text(_saved ? 'Saved to your stories' : 'Removed from saved'),
+              content: Text(
+                _saved ? 'Saved to your stories' : 'Removed from saved',
+              ),
             ),
           );
       },
