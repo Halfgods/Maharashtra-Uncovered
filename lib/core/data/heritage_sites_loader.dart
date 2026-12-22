@@ -100,6 +100,9 @@ HeritagePlace _mergeRich(HeritagePlace rich, HeritageSiteDto dto) {
     model3dUrl: _embedModelUrl(dto.model3d).isNotEmpty
         ? _embedModelUrl(dto.model3d)
         : rich.model3dUrl,
+    modelGlbUrl: (dto.glbModel?.isNotEmpty ?? false)
+        ? dto.glbModel!
+        : rich.modelGlbUrl,
     videoUrl: dto.ytVideo.isNotEmpty ? dto.ytVideo : rich.videoUrl,
     latitude: dto.lat,
     longitude: dto.lon,
@@ -123,6 +126,7 @@ HeritagePlace _placeFromDto(HeritageSiteDto dto) {
     description: '',
     archiveImage: dto.pastImg ?? '',
     model3dUrl: _embedModelUrl(dto.model3d),
+    modelGlbUrl: dto.glbModel ?? '',
     videoUrl: dto.ytVideo,
     latitude: dto.lat,
     longitude: dto.lon,

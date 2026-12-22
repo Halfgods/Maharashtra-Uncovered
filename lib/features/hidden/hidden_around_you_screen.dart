@@ -10,6 +10,14 @@ import 'package:maharashtra_uncovered/features/stories/story_detail_screen.dart'
 import 'package:material_ui/material_ui.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+enum _LocationIssue {
+  none,
+  permissionDenied,
+  permissionPermanentlyDenied,
+  serviceOff,
+  unavailable,
+}
+
 /// "Hidden Around You" — nearby lesser-known heritage places.
 class HiddenAroundYouScreen extends StatefulWidget {
   const HiddenAroundYouScreen({super.key, this.placesLoader, this.locate});
@@ -25,6 +33,8 @@ class _HiddenAroundYouScreenState extends State<HiddenAroundYouScreen> {
   List<HeritagePlace> _places = const [];
   Coordinates? _coordinates;
   bool _loading = true;
+  bool _locating = false;
+  _LocationIssue _issue = _LocationIssue.none;
 
   @override
   void initState() {
@@ -34,7 +44,7 @@ class _HiddenAroundYouScreenState extends State<HiddenAroundYouScreen> {
 
   Future<void> _load() async {
     final placesFuture = _loadPlaces();
-    final locationFuture = _loadLocation();
+    final locationFuture = _resolveLocation();
     final places = await placesFuture;
     final coordinates = await locationFuture;
     if (!mounted) return;
@@ -42,6 +52,7 @@ class _HiddenAroundYouScreenState extends State<HiddenAroundYouScreen> {
       _places = places;
       _coordinates = coordinates;
       _loading = false;
+      _locating = false;
     });
   }
 
@@ -54,24 +65,108 @@ class _HiddenAroundYouScreenState extends State<HiddenAroundYouScreen> {
     }
   }
 
-  Future<Coordinates?> _loadLocation() async {
+  Future<Coordinates?> _resolveLocation() async {
     try {
       return await (widget.locate ?? _locate)();
     } catch (error) {
       debugPrint('Could not get location: $error');
+      if (mounted) setState(() => _issue = _LocationIssue.unavailable);
       return null;
     }
   }
 
-  Future<Coordinates?> _locate() async {
-    final status = await Permission.location.request();
-    if (!status.isGranted && !status.isLimited) return null;
-    if (!await Geolocator.isLocationServiceEnabled()) return null;
-    final position = await Geolocator.getCurrentPosition(
-      locationSettings: const LocationSettings(accuracy: LocationAccuracy.high),
-    );
-    return (latitude: position.latitude, longitude: position.longitude);
+  Future<void> _retryLocation() async {
+    if (_locating) return;
+    setState(() {
+      _locating = true;
+      _issue = _LocationIssue.none;
+    });
+    final coordinates = await _resolveLocation();
+    if (!mounted) return;
+    setState(() {
+      _coordinates = coordinates;
+      _locating = false;
+      _issue = coordinates == null && _issue == _LocationIssue.none
+          ? _LocationIssue.unavailable
+          : _issue;
+    });
   }
+
+  Future<Coordinates?> _locate() async {
+    var permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+    }
+    if (permission == LocationPermission.denied) {
+      if (mounted) setState(() => _issue = _LocationIssue.permissionDenied);
+      return null;
+    }
+    if (permission == LocationPermission.deniedForever) {
+      if (mounted) {
+        setState(() => _issue = _LocationIssue.permissionPermanentlyDenied);
+      }
+      return null;
+    }
+    if (!await Geolocator.isLocationServiceEnabled()) {
+      if (mounted) setState(() => _issue = _LocationIssue.serviceOff);
+      return null;
+    }
+    // A last-known fix appears instantly; fall back to a live fix when none
+    // is cached. The live request is capped so the page never hangs.
+    try {
+      final last = await Geolocator.getLastKnownPosition();
+      if (last != null) {
+        return (latitude: last.latitude, longitude: last.longitude);
+      }
+    } catch (error) {
+      debugPrint('Could not read last known location: $error');
+    }
+    try {
+      final position = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.medium,
+          timeLimit: Duration(seconds: 15),
+        ),
+      );
+      return (latitude: position.latitude, longitude: position.longitude);
+    } catch (error) {
+      debugPrint('Could not get current location: $error');
+      return null;
+    }
+  }
+
+  Future<void> _openLocationSettings() async {
+    try {
+      if (_issue == _LocationIssue.permissionDenied ||
+          _issue == _LocationIssue.permissionPermanentlyDenied) {
+        await openAppSettings();
+      } else {
+        await Geolocator.openLocationSettings();
+      }
+    } catch (error) {
+      debugPrint('Could not open settings: $error');
+    }
+  }
+
+  String get _subtitle {
+    if (_loading || _locating) return 'Locating…';
+    if (_coordinates != null) return 'Near you';
+    return switch (_issue) {
+      _LocationIssue.serviceOff => 'Turn on location',
+      _LocationIssue.permissionDenied ||
+      _LocationIssue.permissionPermanentlyDenied => 'Permission needed',
+      _ => 'Location unavailable',
+    };
+  }
+
+  String get _emptyMessage => switch (_issue) {
+    _LocationIssue.serviceOff =>
+      'Location services are off. Turn them on to see hidden gems near you.',
+    _LocationIssue.permissionDenied =>
+      'Allow location access so we can find heritage places around you.',
+    _LocationIssue.permissionPermanentlyDenied => 'Location access is blocked. Enable it in app settings to see places near you.',
+    _ => 'Turn on location to see hidden gems near you.',
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -87,18 +182,14 @@ class _HiddenAroundYouScreenState extends State<HiddenAroundYouScreen> {
               (place: nearby.place, distance: formatDistance(nearby.meters)),
           ]
         : const <({HeritagePlace place, String distance})>[];
-    final subtitle = _loading
-        ? 'Locating…'
-        : coordinates != null
-        ? 'Near you'
-        : 'Location unavailable';
+    final locating = _loading || _locating;
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.only(top: 8, bottom: 24),
           children: [
-            _Header(subtitle: subtitle),
+            _Header(subtitle: _subtitle),
             const Padding(
               padding: EdgeInsets.fromLTRB(20, 14, 20, 0),
               child: _DiscoverBanner(),
@@ -110,7 +201,7 @@ class _HiddenAroundYouScreenState extends State<HiddenAroundYouScreen> {
                 child: Column(
                   children: [
                     Icon(
-                      _loading
+                      locating
                           ? Icons.location_searching_rounded
                           : Icons.location_off_outlined,
                       size: 44,
@@ -118,17 +209,45 @@ class _HiddenAroundYouScreenState extends State<HiddenAroundYouScreen> {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      _loading
+                      locating
                           ? 'Finding places near you…'
                           : coordinates == null
-                          ? 'Turn on location to see hidden gems near you.'
+                          ? _emptyMessage
                           : 'No hidden places found yet.',
                       textAlign: TextAlign.center,
                       style: AppText.body(
                         size: 13.5,
                         color: AppColors.textMuted,
+                        height: 1.5,
                       ),
                     ),
+                    if (locating) ...[
+                      const SizedBox(height: 16),
+                      const SizedBox(
+                        width: 22,
+                        height: 22,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2.2,
+                          color: AppColors.maroon,
+                        ),
+                      ),
+                    ] else if (coordinates == null) ...[
+                      const SizedBox(height: 18),
+                      FilledButton.icon(
+                        onPressed: _retryLocation,
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size(0, 46),
+                          padding: const EdgeInsets.symmetric(horizontal: 22),
+                        ),
+                        icon: const Icon(Icons.my_location_rounded, size: 18),
+                        label: const Text('Try again'),
+                      ),
+                      const SizedBox(height: 4),
+                      TextButton(
+                        onPressed: _openLocationSettings,
+                        child: const Text('Open settings'),
+                      ),
+                    ],
                   ],
                 ),
               )

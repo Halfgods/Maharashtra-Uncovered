@@ -125,7 +125,8 @@ void main() {
 
     expect(find.text('Kanheri Caves'), findsWidgets);
     expect(find.text('Historical Site'), findsOneWidget);
-    expect(find.text('3D'), findsNothing);
+    // Every place can attempt an AI-generated 3D view.
+    expect(find.text('3D'), findsOneWidget);
   });
 
   testWidgets('Gateway of India hero opens the 3D model viewer', (

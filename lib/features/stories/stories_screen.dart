@@ -264,7 +264,7 @@ class _StoryCard extends StatelessWidget {
                     height: 78,
                     borderRadius: BorderRadius.circular(14),
                   ),
-                  if (place.model3dUrl.isNotEmpty)
+                  if (place.hasModel3d)
                     Positioned(
                       right: 5,
                       top: 5,

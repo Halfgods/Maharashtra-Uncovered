@@ -9,6 +9,7 @@ import 'package:maharashtra_uncovered/features/home/all_sites_screen.dart';
 import 'package:maharashtra_uncovered/features/hidden/hidden_around_you_screen.dart';
 import 'package:maharashtra_uncovered/features/stories/story_detail_screen.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:video_player/video_player.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, this.placesLoader});
@@ -142,7 +143,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Stack(
                       fit: StackFit.expand,
                       children: [
-                        Image.asset(Images.raigadHome, fit: BoxFit.cover),
+                        const _HeroVideo(),
                         const DecoratedBox(
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
@@ -435,6 +436,53 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
         ],
       ],
+    );
+  }
+}
+
+class _HeroVideo extends StatefulWidget {
+  const _HeroVideo();
+
+  @override
+  State<_HeroVideo> createState() => _HeroVideoState();
+}
+
+class _HeroVideoState extends State<_HeroVideo> {
+  late final VideoPlayerController _controller = VideoPlayerController.asset(
+    'assets/images/home_hero.mp4',
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.initialize().then((_) {
+      if (!mounted) return;
+      _controller
+        ..setVolume(0)
+        ..setLooping(false)
+        ..play();
+      setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_controller.value.isInitialized) {
+      return Image.asset(Images.raigadHome, fit: BoxFit.cover);
+    }
+    return FittedBox(
+      fit: BoxFit.cover,
+      child: SizedBox(
+        width: _controller.value.size.width,
+        height: _controller.value.size.height,
+        child: VideoPlayer(_controller),
+      ),
     );
   }
 }

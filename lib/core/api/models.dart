@@ -23,6 +23,7 @@ class HeritageSiteDto {
     this.imageUrl,
     this.pastImg,
     this.model3d,
+    this.glbModel,
   });
 
   final String id;
@@ -34,6 +35,9 @@ class HeritageSiteDto {
   final String? imageUrl;
   final String? pastImg;
   final String? model3d;
+
+  /// Server-generated GLB model URL (`generated_3d_model`), if any.
+  final String? glbModel;
 
   factory HeritageSiteDto.fromJson(Map<String, dynamic> json) =>
       HeritageSiteDto(
@@ -48,6 +52,7 @@ class HeritageSiteDto {
         imageUrl: json['image_url'] as String?,
         pastImg: json['past_img'] as String?,
         model3d: json['3d_model'] as String?,
+        glbModel: json['generated_3d_model'] as String?,
       );
 }
 
@@ -146,4 +151,38 @@ class ApiException implements Exception {
 
   @override
   String toString() => 'ApiException($statusCode): $message';
+}
+
+/// Result of `/view-3d`: a ready model, an in-progress generation, or a failure.
+class Model3DResult {
+  const Model3DResult({
+    required this.siteId,
+    this.type = 'unavailable',
+    this.url,
+    this.embedUrl,
+    this.detail,
+    this.retryAfter = 15,
+  });
+
+  final String siteId;
+
+  /// `sketchfab`, `glb`, `generating` or `unavailable`.
+  final String type;
+  final String? url;
+  final String? embedUrl;
+  final String? detail;
+  final int retryAfter;
+
+  bool get isSketchfab => type == 'sketchfab' && (embedUrl ?? url) != null;
+  bool get isGlb => type == 'glb' && url != null;
+  bool get isGenerating => type == 'generating';
+
+  factory Model3DResult.fromJson(Map<String, dynamic> json) => Model3DResult(
+    siteId: json['site_id'] as String? ?? '',
+    type: json['model_type'] as String? ?? 'unavailable',
+    url: json['url'] as String?,
+    embedUrl: json['embed_url'] as String?,
+    detail: json['detail'] as String?,
+    retryAfter: (json['retry_after'] as num?)?.toInt() ?? 15,
+  );
 }

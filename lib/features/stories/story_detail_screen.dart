@@ -82,10 +82,7 @@ class _StoryDetailScreenState extends State<StoryDetailScreen> {
             left: 0,
             right: 0,
             height: _heroHeight,
-            child: _Hero(
-              place: place,
-              onOpen3D: place.model3dUrl.isEmpty ? null : () => _open3D(place),
-            ),
+            child: _Hero(place: place, onOpen3D: () => _open3D(place)),
           ),
           Positioned(
             top: _sheetTop,

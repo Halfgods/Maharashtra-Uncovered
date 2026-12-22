@@ -32,6 +32,7 @@ class HeritagePlace {
     this.timeline = const [],
     this.facts = const [],
     this.model3dUrl = '',
+    this.modelGlbUrl = '',
     this.videoUrl = '',
     this.latitude = 0,
     this.longitude = 0,
@@ -58,6 +59,12 @@ class HeritagePlace {
 
   /// Sketchfab embed URL rendered by the hero 3D viewer; empty hides the 3D option.
   final String model3dUrl;
+
+  /// Generated GLB model URL, rendered by model-viewer.
+  final String modelGlbUrl;
+
+  /// True when either a Sketchfab embed or a generated GLB is available.
+  bool get hasModel3d => model3dUrl.isNotEmpty || modelGlbUrl.isNotEmpty;
 
   /// YouTube watch URL for the story video; empty hides the video card.
   final String videoUrl;

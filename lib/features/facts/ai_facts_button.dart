@@ -3,7 +3,7 @@ import 'package:maharashtra_uncovered/core/theme/app_theme.dart';
 import 'package:maharashtra_uncovered/features/facts/facts_explorer_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The AI chatbot artwork from `docs/chatbot.svg`, bundled as an asset.
+/// The AI chatbot artwork bundled as an asset.
 class ChatbotIcon extends StatelessWidget {
   const ChatbotIcon({super.key, this.size = 24});
 

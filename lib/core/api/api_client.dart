@@ -57,6 +57,21 @@ class ApiClient {
     ];
   }
 
+  /// Resolves the best 3D model for a site, triggering generation when none
+  /// exists. A `generating` result is retried by the caller.
+  Future<Model3DResult> resolve3D(String siteId) async {
+    final response = await _http
+        .get(uri('/view-3d', {'id': siteId}))
+        .timeout(const Duration(seconds: 30));
+    final data = _decodeJson(response);
+    if (data is Map<String, dynamic>) return Model3DResult.fromJson(data);
+    throw ApiException(
+      'Could not load the 3D model',
+      statusCode: response.statusCode,
+      payload: data,
+    );
+  }
+
   Future<List<Contribution>> fetchContributions() async {
     final response = await _http
         .get(uri('/contributions'))

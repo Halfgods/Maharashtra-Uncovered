@@ -381,14 +381,33 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
         MyLocationTrackingMode.tracking,
       );
       if (!kIsWeb && _is3D) {
-        await controller.setTrackingCameraOptions(
-          tilt: _tilt,
-          duration: const Duration(milliseconds: 300),
-        );
+        await _applyTrackingTilt(controller);
       }
       if (mounted) setState(() => _following = true);
     } catch (error) {
       debugPrint('Could not follow user location: $error');
+    }
+  }
+
+  /// Applies the tracking tilt after the tracking-mode transition settles.
+  /// MapLibre ignores tilt changes while the camera mode is transitioning,
+  /// so retry briefly instead of dropping the tilt.
+  Future<void> _applyTrackingTilt(MapLibreMapController controller) async {
+    for (var attempt = 0; attempt < 4; attempt++) {
+      if (attempt > 0) {
+        await Future<void>.delayed(const Duration(milliseconds: 220));
+      }
+      if (!mounted) return;
+      try {
+        final applied = await controller.setTrackingCameraOptions(
+          tilt: _tilt,
+          duration: const Duration(milliseconds: 300),
+        );
+        if (applied) return;
+      } catch (error) {
+        debugPrint('Could not apply tracking tilt: $error');
+        return;
+      }
     }
   }
 
