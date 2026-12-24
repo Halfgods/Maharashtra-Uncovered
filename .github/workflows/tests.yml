@@ -13,6 +13,10 @@ jobs:
       VERSION: '4.2.0'
       SERVERPOD_PASSWORD_database: 'test-db-password'
       SERVERPOD_PASSWORD_redis: 'test-redis-password'
+      GNANI_API_KEY: ''
+      GEMINI_API_KEY: ''
+      HERITAGE_ENABLE_GENERATION: ''
+      HERITAGE_WORKER_SECRET: 'test-worker-secret'
 
     steps:
       - uses: actions/checkout@v4
