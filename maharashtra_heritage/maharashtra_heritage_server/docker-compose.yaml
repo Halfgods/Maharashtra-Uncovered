@@ -1,0 +1,30 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: maharashtra_heritage
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (see .env.example)}"
+    volumes:
+      - maharashtra_heritage_data:/var/lib/postgresql/data
+
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: maharashtra_heritage_test
+      POSTGRES_PASSWORD: "${POSTGRES_TEST_PASSWORD:?Set POSTGRES_TEST_PASSWORD in .env (see .env.example)}"
+    volumes:
+      - maharashtra_heritage_test_data:/var/lib/postgresql/data
+
+
+volumes:
+  maharashtra_heritage_data:
+  maharashtra_heritage_test_data:

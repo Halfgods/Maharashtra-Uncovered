@@ -1,0 +1,40 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+greeting:
+  - hello:
+contributions:
+  - submit:
+  - listAll:
+  - listBySite:
+fact:
+  - answer:
+places:
+  - getAll:
+  - getById:
+  - getByMongoId:
+  - getByName:
+  - count:
+  - seedIfEmpty:
+  - syncSites:
+stories:
+  - getStory:
+view3d:
+  - get:
+  - watch:
+  - completeGeneration:
+  - failGeneration:
+  - uploadGeneration:
+  - migrateLegacyMedia:

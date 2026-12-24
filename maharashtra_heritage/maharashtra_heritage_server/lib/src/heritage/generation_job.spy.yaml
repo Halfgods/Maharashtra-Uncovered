@@ -1,0 +1,11 @@
+### An on-demand 3D generation job for a site.
+class: GenerationJob
+table: generation_job
+fields:
+  siteId: int
+  ### queued | generating | done | failed
+  status: String
+  error: String?
+  resultUrl: String?
+  createdAt: DateTime
+  updatedAt: DateTime

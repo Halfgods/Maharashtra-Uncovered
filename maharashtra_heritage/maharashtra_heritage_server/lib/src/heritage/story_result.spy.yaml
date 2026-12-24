@@ -1,0 +1,9 @@
+### Story audio result (port of GET /stories).
+class: StoryResult
+fields:
+  siteId: int
+  siteName: String
+  lang: String
+  audioUrl: String?
+  text: String?
+  engine: String?

@@ -65,6 +65,8 @@ lib/
   features/   home, map, stories, facts, nearby discovery, and contributions
 assets/       images, icons, fonts, and optimized bundled videos
 docs/         bundled heritage-site data and splash image
+maharashtra_heritage/
+              Serverpod backend and generated Dart client
 android/      Android host project
 ios/          iOS host project
 web/          Web host project
@@ -75,7 +77,7 @@ web/          Web host project
 ### Requirements
 
 - Flutter SDK compatible with the Dart SDK constraint in `pubspec.yaml`
-- Generated Serverpod client at `../maharashtra_heritage/maharashtra_heritage_client`
+- Serverpod backend and generated client in `maharashtra_heritage/`
 - An Android or iOS device/emulator, or a supported desktop/web target
 - Internet access for backend-backed features
 

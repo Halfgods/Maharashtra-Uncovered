@@ -544,7 +544,7 @@ packages:
   maharashtra_heritage_client:
     dependency: "direct main"
     description:
-      path: "../maharashtra_heritage/maharashtra_heritage_client"
+      path: "maharashtra_heritage/maharashtra_heritage_client"
       relative: true
     source: path
     version: "0.0.0"

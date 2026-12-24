@@ -49,10 +49,9 @@ dependencies:
   flutter_svg: ^2.6.0
   shared_preferences: ^2.5.6
   video_player: ^2.10.1
-  # Generated Serverpod client (backend in ../maharashtra_heritage).
-  # Local dev: ../maharashtra_heritage/maharashtra_heritage_client
+  # Generated Serverpod client (backend in maharashtra_heritage/).
   maharashtra_heritage_client:
-    path: ../maharashtra_heritage/maharashtra_heritage_client
+    path: maharashtra_heritage/maharashtra_heritage_client
 dev_dependencies:
   flutter_test:
     sdk: flutter

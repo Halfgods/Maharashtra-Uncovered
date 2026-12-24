@@ -1,0 +1,8 @@
+### Contribution submit outcome (approved stored doc, or rejection detail).
+class: ContributionResult
+fields:
+  passed: bool
+  contribution: Contribution?
+  failedChecks: List<String>
+  detail: String?
+  rejectionEmail: String?
