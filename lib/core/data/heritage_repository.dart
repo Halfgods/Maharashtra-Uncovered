@@ -80,13 +80,19 @@ class HeritageRepository {
     return future;
   }
 
-  Uri storyUri(HeritagePlace place, {String? lang, bool refresh = false}) =>
-      _client.storyUri(
-        name: place.name,
-        id: place.id,
-        lang: lang ?? storyLanguage,
-        refresh: refresh,
-      );
+  /// Fetches the narration MP3 URL for [place] from the backend
+  /// (generating + caching it server-side on first request). Async because
+  /// Serverpod resolves stories by site id instead of a signed-less URL.
+  Future<String> storyUrl(
+    HeritagePlace place, {
+    String? lang,
+    bool refresh = false,
+  }) => _client.fetchStoryUrl(
+    name: place.name,
+    id: place.id,
+    lang: lang ?? storyLanguage,
+    refresh: refresh,
+  );
 
   void invalidateContributions() {
     _contributions = null;

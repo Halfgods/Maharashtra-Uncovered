@@ -1,127 +1,220 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
-import 'package:http_parser/http_parser.dart';
+import 'package:maharashtra_heritage_client/maharashtra_heritage_client.dart'
+    as sp;
 import 'package:maharashtra_uncovered/core/api/models.dart';
+import 'package:maharashtra_uncovered/core/api/view_3d_client.dart';
 
+/// Serverpod API base URL (must end with `/` after normalization).
+/// Local dev on a physical phone: `adb reverse tcp:8080 tcp:8080`, then the
+/// default `http://localhost:8080/` reaches the laptop backend.
+/// Production build:
+/// `--dart-define=API_BASE_URL=https://maharashtra-undiscover.api.serverpod.space/`
 const defaultApiBaseUrl = String.fromEnvironment(
   'API_BASE_URL',
-  defaultValue: 'https://f68c14d3673da9bd.nq3ispfa4h5d.opentunnel.xyz',
+  defaultValue: 'http://localhost:8080/',
 );
 
+String _normalizeBaseUrl(String url) => url.endsWith('/') ? url : '$url/';
+
+/// Serverpod handles places, stories, facts and contributions. Only the
+/// interactive 3D viewer connects to the Python backend.
 class ApiClient {
-  ApiClient({http.Client? httpClient, String? baseUrl})
-    : _http = httpClient ?? http.Client(),
-      baseUrl = baseUrl ?? defaultApiBaseUrl;
+  ApiClient({
+    String? baseUrl,
+    String view3DBaseUrl = defaultView3DBaseUrl,
+    sp.Client? serverpodClient,
+    http.Client? httpClient,
+  }) : baseUrl = _normalizeBaseUrl(baseUrl ?? defaultApiBaseUrl),
+       _view3d = View3DClient(baseUrl: view3DBaseUrl, httpClient: httpClient),
+       _sp =
+           serverpodClient ??
+           sp.Client(
+             _normalizeBaseUrl(baseUrl ?? defaultApiBaseUrl),
+             // Fact/story/verify calls legitimately take 10-60s; the
+             // Serverpod default (20s) kills them.
+             connectionTimeout: const Duration(minutes: 5),
+             httpClientOverride: httpClient,
+           );
 
   static final ApiClient instance = ApiClient();
 
-  final http.Client _http;
   final String baseUrl;
+  final sp.Client _sp;
+  final View3DClient _view3d;
 
-  static const _shortTimeout = Duration(seconds: 15);
-  static const _factTimeout = Duration(seconds: 45);
-  static const _uploadTimeout = Duration(seconds: 120);
+  /// Serverpod int id <-> app string id (Mongo ObjectId when available,
+  /// else the int id as a string). Populated by [fetchSites] and by
+  /// [_resolveSiteId] lookups.
+  final Map<String, int> _idByString = {};
+  final Map<int, String> _stringById = {};
 
-  Uri uri(String path, [Map<String, String>? query]) =>
-      Uri.parse('$baseUrl$path').replace(queryParameters: query);
+  ApiException _wrap(Object error) =>
+      error is ApiException ? error : ApiException(error.toString());
+
+  void _rememberSite(sp.HeritageSite site) {
+    final id = site.id;
+    if (id == null) return;
+    final stringId = site.mongoId ?? '$id';
+    _idByString[stringId] = id;
+    _idByString['$id'] = id;
+    if (site.mongoId != null) _idByString[site.mongoId!] = id;
+    _stringById[id] = stringId;
+  }
+
+  /// Resolves an app string id (int string or Mongo ObjectId) — optionally
+  /// falling back to a place name — to the Serverpod int site id.
+  Future<int> _resolveSiteId(String raw, {String? name}) async {
+    final trimmed = raw.trim();
+    if (trimmed.isEmpty && (name == null || name.isEmpty)) {
+      throw ApiException('No heritage site selected');
+    }
+    final asInt = int.tryParse(trimmed);
+    if (asInt != null) return asInt;
+    final known = _idByString[trimmed];
+    if (known != null) return known;
+    try {
+      if (trimmed.isNotEmpty) {
+        final byMongo = await _sp.places.getByMongoId(trimmed);
+        if (byMongo != null) {
+          _rememberSite(byMongo);
+          return byMongo.id!;
+        }
+      }
+      if (name != null && name.isNotEmpty) {
+        final byName = await _sp.places.getByName(name);
+        if (byName != null) {
+          _rememberSite(byName);
+          return byName.id!;
+        }
+      }
+    } catch (e) {
+      throw _wrap(e);
+    }
+    throw ApiException('Unknown heritage site: $raw');
+  }
 
   Future<HealthStatus> health() async {
-    final response = await _http.get(uri('/health')).timeout(_shortTimeout);
-    final data = _decodeJson(response);
-    if (response.statusCode != 200 || data is! Map<String, dynamic>) {
-      throw ApiException(
-        'Health check failed',
-        statusCode: response.statusCode,
-        payload: data,
-      );
+    try {
+      await _sp.places.count();
+      return const HealthStatus(status: 'ok', mongo: true);
+    } catch (e) {
+      throw _wrap(e);
     }
-    return HealthStatus.fromJson(data);
   }
 
   Future<List<HeritageSiteDto>> fetchSites() async {
-    final response = await _http.get(uri('/')).timeout(_shortTimeout);
-    final data = _decodeJson(response);
-    if (response.statusCode != 200 || data is! List) {
-      throw ApiException(
-        'Could not load heritage sites',
-        statusCode: response.statusCode,
-        payload: data,
-      );
+    try {
+      final sites = await _sp.places.getAll();
+      final result = <HeritageSiteDto>[];
+      for (final site in sites) {
+        _rememberSite(site);
+        result.add(
+          HeritageSiteDto(
+            id: site.mongoId ?? '${site.id}',
+            name: site.name,
+            lat: site.lat,
+            lon: site.lon,
+            category: site.category,
+            ytVideo: site.ytVideo ?? '',
+            imageUrl: site.imageUrl,
+            pastImg: site.pastImg,
+            // Generated GLBs are resolved by FastAPI each time the viewer opens.
+            model3d: site.sketchfabModel,
+          ),
+        );
+      }
+      return result;
+    } catch (e) {
+      throw _wrap(e);
     }
-    return [
-      for (final item in data)
-        if (item is Map<String, dynamic>) HeritageSiteDto.fromJson(item),
-    ];
   }
 
-  /// Resolves the best 3D model for a site, triggering generation when none
-  /// exists. A `generating` result is retried by the caller.
-  Future<Model3DResult> resolve3D(String siteId) async {
-    final response = await _http
-        .get(uri('/view-3d', {'id': siteId}))
-        .timeout(const Duration(seconds: 30));
-    final data = _decodeJson(response);
-    if (data is Map<String, dynamic>) return Model3DResult.fromJson(data);
-    throw ApiException(
-      'Could not load the 3D model',
-      statusCode: response.statusCode,
-      payload: data,
-    );
+  String _mongoId(String id) {
+    final value = id.trim();
+    if (View3DClient.isSiteId(value)) return value.toLowerCase();
+    return _stringById[int.tryParse(value)] ?? value;
   }
+
+  Future<Model3DResult> resolve3D(String siteId) =>
+      _view3d.get(_mongoId(siteId));
+
+  Stream<Model3DResult> watch3D(String siteId) =>
+      _view3d.watch(_mongoId(siteId));
 
   Future<List<Contribution>> fetchContributions() async {
-    final response = await _http
-        .get(uri('/contributions'))
-        .timeout(_shortTimeout);
-    final data = _decodeJson(response);
-    if (response.statusCode != 200 || data is! List) {
-      throw ApiException(
-        'Could not load contributions',
-        statusCode: response.statusCode,
-        payload: data,
-      );
+    try {
+      final items = await _sp.contributions.listAll();
+      return [for (final item in items) _mapContribution(item)];
+    } catch (e) {
+      throw _wrap(e);
     }
-    return [
-      for (final item in data)
-        if (item is Map<String, dynamic>) Contribution.fromJson(item),
-    ];
+  }
+
+  Contribution _mapContribution(sp.Contribution item) {
+    return Contribution(
+      id: '${item.id}',
+      siteId: _stringById[item.siteId] ?? '${item.siteId}',
+      siteName: item.siteName,
+      type: item.type,
+      mediaUrl: item.mediaUrl,
+      text: item.text,
+      contributorName: item.contributorName,
+      status: item.status,
+      createdAt: item.createdAt.toLocal(),
+    );
   }
 
   Future<FactResult> fetchFact({
     required String query,
     String lang = 'en',
   }) async {
-    final response = await _http
-        .get(uri('/fact', {'query': query, 'lang': lang}))
-        .timeout(_factTimeout);
-    final data = _decodeJson(response);
-    if (response.statusCode != 200 || data is! Map<String, dynamic>) {
-      throw ApiException(
-        _extractError(data) ?? 'Could not load facts',
-        statusCode: response.statusCode,
-        payload: data,
+    try {
+      final result = await _sp.fact.answer(query: query, lang: lang);
+      return FactResult(
+        response: result.response,
+        sourceLinks: result.sourceLinks,
+        source: result.source,
       );
+    } catch (e) {
+      throw _wrap(e);
     }
-    return FactResult.fromJson(data);
   }
 
-  Uri storyUri({
-    String? name,
+  /// Fetches (generating if needed) the narration MP3 for a site and
+  /// returns its public Serverpod Storage URL, ready for the audio player.
+  /// Replaces the old synchronous `/stories` URL builder: Serverpod
+  /// resolves the story by int site id and returns the cached audio URL.
+  Future<String> fetchStoryUrl({
     String? id,
+    String? name,
     String lang = 'en',
-    String? voice,
     bool refresh = false,
-  }) {
-    return uri('/stories', {
-      if (name != null && name.isNotEmpty) 'name': name,
-      if (id != null && id.isNotEmpty) 'id': id,
-      'lang': lang,
-      if (voice != null && voice.isNotEmpty) 'voice': voice,
-      if (refresh) 'refresh': 'true',
-    });
+  }) async {
+    try {
+      final int siteId;
+      if (id != null && id.isNotEmpty) {
+        siteId = await _resolveSiteId(id, name: name);
+      } else if (name != null && name.isNotEmpty) {
+        siteId = await _resolveSiteId(name, name: name);
+      } else {
+        throw ApiException('fetchStoryUrl needs a site id or name');
+      }
+      final story = await _sp.stories.getStory(
+        siteId,
+        lang: lang,
+        refresh: refresh,
+      );
+      final url = story.audioUrl;
+      if (url == null || url.isEmpty) {
+        throw ApiException('Story audio is unavailable for this site');
+      }
+      return url;
+    } catch (e) {
+      throw _wrap(e);
+    }
   }
 
   Future<Contribution> submitContribution({
@@ -134,95 +227,31 @@ class ApiClient {
     String? siteName,
     void Function(int sent, int total)? onProgress,
   }) async {
-    final request =
-        _ProgressMultipartRequest('POST', uri('/contributions'), onProgress)
-          ..fields['contributor_name'] = contributorName
-          ..fields['contributor_email'] = contributorEmail
-          ..fields['text'] = text;
-    if (siteId != null && siteId.isNotEmpty) request.fields['site_id'] = siteId;
-    if (siteName != null && siteName.isNotEmpty) {
-      request.fields['site_name'] = siteName;
-    }
-    request.files.add(
-      http.MultipartFile.fromBytes(
-        'file',
-        fileBytes,
-        filename: fileName,
-        contentType: _mediaTypeFor(fileName),
-      ),
-    );
-    final streamed = await _http.send(request).timeout(_uploadTimeout);
-    final response = await http.Response.fromStream(streamed);
-    final data = _decodeJson(response);
-    if (response.statusCode == 201 && data is Map<String, dynamic>) {
-      return Contribution.fromJson(data);
-    }
-    throw ApiException(
-      _extractError(data) ?? 'Contribution could not be submitted',
-      statusCode: response.statusCode,
-      payload: data,
-    );
-  }
-
-  Object? _decodeJson(http.Response response) {
-    if (response.body.isEmpty) return null;
     try {
-      return jsonDecode(utf8.decode(response.bodyBytes));
-    } catch (_) {
-      return response.body;
-    }
-  }
-
-  String? _extractError(Object? data) {
-    if (data is Map) {
-      final detail = data['detail'];
-      if (detail is String) return detail;
-      if (detail is List && detail.isNotEmpty) {
-        final first = detail.first;
-        if (first is Map && first['msg'] is String) {
-          return first['msg'] as String;
-        }
+      final resolvedSiteId = await _resolveSiteId(siteId ?? '', name: siteName);
+      // Serverpod sends the file as one ByteData payload (no streaming
+      // progress); report completion once the call is made.
+      onProgress?.call(fileBytes.length, fileBytes.length);
+      final result = await _sp.contributions.submit(
+        siteId: resolvedSiteId,
+        contributorName: contributorName,
+        contributorEmail: contributorEmail,
+        text: text,
+        fileName: fileName,
+        fileData: ByteData.sublistView(fileBytes),
+      );
+      if (!result.passed || result.contribution == null) {
+        throw ApiException(
+          result.detail ?? 'Contribution failed verification',
+          payload: {
+            'failed_checks': result.failedChecks,
+            if (result.detail != null) 'detail': result.detail,
+          },
+        );
       }
-      if (data['message'] is String) return data['message'] as String;
-    }
-    return null;
-  }
-
-  MediaType _mediaTypeFor(String fileName) {
-    final lower = fileName.toLowerCase();
-    if (lower.endsWith('.png')) return MediaType('image', 'png');
-    if (lower.endsWith('.webp')) return MediaType('image', 'webp');
-    if (lower.endsWith('.gif')) return MediaType('image', 'gif');
-    if (lower.endsWith('.mp4')) return MediaType('video', 'mp4');
-    if (lower.endsWith('.mov')) return MediaType('video', 'quicktime');
-    if (lower.endsWith('.webm')) return MediaType('video', 'webm');
-    if (lower.endsWith('.mkv')) return MediaType('video', 'x-matroska');
-    if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) {
-      return MediaType('image', 'jpeg');
-    }
-    return MediaType('application', 'octet-stream');
-  }
-}
-
-class _ProgressMultipartRequest extends http.MultipartRequest {
-  _ProgressMultipartRequest(super.method, super.url, this.onProgress);
-
-  final void Function(int sent, int total)? onProgress;
-
-  @override
-  http.ByteStream finalize() {
-    final total = contentLength;
-    final stream = super.finalize();
-    if (onProgress == null) return stream;
-    return http.ByteStream(_withProgress(stream, total));
-  }
-
-  Stream<List<int>> _withProgress(Stream<List<int>> source, int total) async* {
-    var sent = 0;
-    await for (final chunk in source) {
-      sent += chunk.length;
-      onProgress?.call(sent, total);
-      yield chunk;
+      return _mapContribution(result.contribution!);
+    } catch (e) {
+      throw _wrap(e);
     }
   }
 }

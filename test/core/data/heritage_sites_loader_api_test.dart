@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:maharashtra_heritage_client/maharashtra_heritage_client.dart'
+    as sp;
 import 'package:maharashtra_uncovered/core/api/api_client.dart';
 import 'package:maharashtra_uncovered/core/data/heritage_sites_loader.dart';
 
@@ -19,28 +21,31 @@ void main() {
           calls++;
           return http.Response(
             jsonEncode([
-              {
-                'id': 'ajanta-id',
-                'name_of_heritage_site': 'Ajanta Caves',
-                'lat': 20.5519,
-                'lon': 75.7033,
-                'category': 'heritage',
-                'image_url': 'https://img/ajanta.jpg',
-                'yt_video': 'https://youtu.be/ajanta',
-                'past_img': 'https://img/ajanta-old.jpg',
-                '3d_model': 'https://sketchfab.com/3d-models/ajanta-abcdef0123456789abcdef0123456789',
-              },
-              {
-                'id': 'moreshwar-id',
-                'name_of_heritage_site': 'Moreshwar Temple, Morgaon',
-                'lat': 18.276,
-                'lon': 74.317,
-                'category': 'temples',
-                'image_url': null,
-                'yt_video': 'https://youtu.be/moreshwar',
-                'past_img': null,
-                '3d_model': null,
-              },
+              sp.HeritageSite(
+                id: 11,
+                mongoId: 'ajanta-id',
+                name: 'Ajanta Caves',
+                lat: 20.5519,
+                lon: 75.7033,
+                category: 'heritage',
+                imageUrl: 'https://img/ajanta.jpg',
+                ytVideo: 'https://youtu.be/ajanta',
+                pastImg: 'https://img/ajanta-old.jpg',
+                sketchfabModel:
+                    'https://sketchfab.com/3d-models/ajanta-abcdef0123456789abcdef0123456789',
+              ).toJson(),
+              sp.HeritageSite(
+                id: 12,
+                mongoId: 'moreshwar-id',
+                name: 'Moreshwar Temple, Morgaon',
+                lat: 18.276,
+                lon: 74.317,
+                category: 'temples',
+                imageUrl: null,
+                ytVideo: 'https://youtu.be/moreshwar',
+                pastImg: null,
+                sketchfabModel: null,
+              ).toJson(),
             ]),
             200,
           );

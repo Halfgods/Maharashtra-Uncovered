@@ -451,18 +451,26 @@ class _HeroVideoState extends State<_HeroVideo> {
   late final VideoPlayerController _controller = VideoPlayerController.asset(
     'assets/images/home_hero.mp4',
   );
+  bool _ready = false;
 
   @override
   void initState() {
     super.initState();
-    _controller.initialize().then((_) {
+    _play();
+  }
+
+  Future<void> _play() async {
+    try {
+      await _controller.initialize();
       if (!mounted) return;
-      _controller
-        ..setVolume(0)
-        ..setLooping(false)
-        ..play();
-      setState(() {});
-    });
+      await _controller.setVolume(0);
+      await _controller.setLooping(false);
+      if (!mounted) return;
+      await _controller.play();
+      if (mounted) setState(() => _ready = true);
+    } catch (_) {
+      // Keep the existing cover image when video playback is unavailable.
+    }
   }
 
   @override
@@ -473,7 +481,7 @@ class _HeroVideoState extends State<_HeroVideo> {
 
   @override
   Widget build(BuildContext context) {
-    if (!_controller.value.isInitialized) {
+    if (!_ready) {
       return Image.asset(Images.raigadHome, fit: BoxFit.cover);
     }
     return FittedBox(

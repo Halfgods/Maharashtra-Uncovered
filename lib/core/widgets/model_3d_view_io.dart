@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:convert';
 import 'dart:io' show Platform;
 
 import 'package:maharashtra_uncovered/core/theme/app_theme.dart';
@@ -12,15 +14,21 @@ import 'package:webview_flutter/webview_flutter.dart';
 /// [isGlb] renders a generated `.glb` through Google's model-viewer; otherwise
 /// [url] is treated as a Sketchfab embed.
 class Model3DView extends StatelessWidget {
-  const Model3DView({super.key, required this.url, this.isGlb = false});
+  const Model3DView({
+    super.key,
+    required this.url,
+    this.isGlb = false,
+    required this.onError,
+  });
 
   final String url;
   final bool isGlb;
+  final VoidCallback onError;
 
   @override
   Widget build(BuildContext context) {
     if (Platform.isAndroid || Platform.isIOS) {
-      return _WebView3D(url: url, isGlb: isGlb);
+      return _WebView3D(url: url, isGlb: isGlb, onError: onError);
     }
     return _ExternalBrowserFallback(url: url);
   }
@@ -39,7 +47,7 @@ String _glbHtml(String url) =>
 <script type="module"
   src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 </head><body>
-<model-viewer src="$url" camera-controls auto-rotate
+<model-viewer src="${htmlEscape.convert(url)}" camera-controls auto-rotate
   rotation-per-second="22deg" shadow-intensity="0.9"
   exposure="1" environment-image="neutral"
   interaction-prompt="none" alt="3D model"></model-viewer>
@@ -55,90 +63,96 @@ String _glbHtml(String url) =>
 ''';
 
 class _WebView3D extends StatefulWidget {
-  const _WebView3D({required this.url, this.isGlb = false});
+  const _WebView3D({
+    required this.url,
+    required this.isGlb,
+    required this.onError,
+  });
 
   final String url;
   final bool isGlb;
+  final VoidCallback onError;
 
   @override
   State<_WebView3D> createState() => _WebView3DState();
 }
 
 class _WebView3DState extends State<_WebView3D> {
-  late final WebViewController _controller;
+  WebViewController? _controller;
   bool _loading = true;
-  bool _failed = false;
+  Timer? _timeout;
 
   @override
   void initState() {
     super.initState();
-    _controller = WebViewController()
-      ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setBackgroundColor(const Color(0xFF1E1714))
-      ..setNavigationDelegate(
+    _timeout = Timer(const Duration(seconds: 45), _failed);
+    _load();
+  }
+
+  void _ready() {
+    if (!mounted || !_loading) return;
+    _timeout?.cancel();
+    setState(() => _loading = false);
+  }
+
+  void _failed() {
+    if (!mounted || !_loading) return;
+    _timeout?.cancel();
+    _loading = false;
+    widget.onError();
+  }
+
+  Future<void> _load() async {
+    try {
+      final uri = Uri.parse(widget.url);
+      final controller = _controller = WebViewController();
+      await controller.setJavaScriptMode(JavaScriptMode.unrestricted);
+      await controller.setBackgroundColor(const Color(0xFF1E1714));
+      await controller.setNavigationDelegate(
         NavigationDelegate(
           onPageFinished: (_) {
-            // model-viewer reports its own readiness; Sketchfab shows the
-            // page frame as soon as it paints.
-            if (mounted && !widget.isGlb) setState(() => _loading = false);
+            if (!widget.isGlb) _ready();
+          },
+          onHttpError: (error) {
+            if (error.request?.uri == uri) _failed();
           },
           onWebResourceError: (error) {
-            // Sub-resource failures (CDN assets) are expected; only surface
-            // failures of the main document.
-            if (mounted && error.isForMainFrame != false) {
-              setState(() {
-                _loading = false;
-                _failed = true;
-              });
+            if (error.isForMainFrame == true || error.url == widget.url) {
+              _failed();
             }
           },
         ),
-      )
-      ..addJavaScriptChannel(
+      );
+      if (!mounted) return;
+      if (!widget.isGlb) {
+        await controller.loadRequest(uri);
+        return;
+      }
+      // Load the HTML viewer once. Navigating to the binary first races
+      // model-viewer and can start an Android download instead.
+      await controller.addJavaScriptChannel(
         'Flutter3D',
         onMessageReceived: (message) {
-          if (!mounted) return;
-          setState(() {
-            _loading = false;
-            _failed = message.message == 'error';
-          });
+          if (message.message == 'ready') _ready();
+          if (message.message == 'error') _failed();
         },
-      )
-      ..loadRequest(Uri.parse(widget.url));
-    if (widget.isGlb) _loadGlb(widget.url);
-  }
-
-  Future<void> _loadGlb(String url) async {
-    try {
-      await _controller.loadHtmlString(
-        _glbHtml(url),
-        baseUrl: 'https://modelviewer.dev/',
       );
-    } catch (error) {
-      debugPrint('Could not load GLB model: $error');
-      if (mounted) {
-        setState(() {
-          _loading = false;
-          _failed = true;
-        });
-      }
+      if (!mounted) return;
+      await controller.loadHtmlString(
+        _glbHtml(widget.url),
+        baseUrl: uri.scheme == 'http'
+            ? '${uri.origin}/'
+            : 'https://modelviewer.dev/',
+      );
+    } catch (_) {
+      scheduleMicrotask(_failed);
     }
   }
 
   @override
-  void didUpdateWidget(covariant _WebView3D oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.url != widget.url || oldWidget.isGlb != widget.isGlb) {
-      setState(() {
-        _loading = true;
-        _failed = false;
-      });
-      if (widget.isGlb) {
-        _loadGlb(widget.url);
-      } else {
-        _controller.loadRequest(Uri.parse(widget.url));
-      }
-    }
+  void dispose() {
+    _timeout?.cancel();
+    super.dispose();
   }
 
   @override
@@ -146,7 +160,7 @@ class _WebView3DState extends State<_WebView3D> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        WebViewWidget(controller: _controller),
+        if (_controller != null) WebViewWidget(controller: _controller!),
         if (_loading)
           Positioned.fill(
             child: Model3DLoading(
@@ -158,68 +172,7 @@ class _WebView3DState extends State<_WebView3D> {
                   : 'Fetching the interactive scene…',
             ),
           ),
-        if (_failed)
-          Positioned(
-            left: 20,
-            right: 20,
-            bottom: 28,
-            child: _ModelErrorCard(
-              onOpenExternal: () => launchUrl(
-                Uri.parse(widget.url),
-                mode: LaunchMode.externalApplication,
-              ),
-            ),
-          ),
       ],
-    );
-  }
-}
-
-class _ModelErrorCard extends StatelessWidget {
-  const _ModelErrorCard({required this.onOpenExternal});
-
-  final VoidCallback onOpenExternal;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: const Color(0xF21E1714),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0x33FFFFFF)),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-        child: Row(
-          children: [
-            const Icon(
-              Icons.cloud_off_rounded,
-              size: 20,
-              color: Color(0xFFF0C27B),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                'The 3D model could not load. Check your connection.',
-                style: AppText.body(
-                  size: 12,
-                  color: const Color(0xD9FFFFFF),
-                  height: 1.35,
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            TextButton(
-              onPressed: onOpenExternal,
-              style: TextButton.styleFrom(
-                foregroundColor: const Color(0xFFF0C27B),
-                textStyle: AppText.body(size: 12, weight: FontWeight.w600),
-              ),
-              child: const Text('Open'),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
