@@ -38,7 +38,7 @@ The goal is to help more people notice, understand, and pass along Maharashtra�
 - **Place stories** — descriptions, historical facts, and timelines for supported sites.
 - **Then and now** — compare historical context with the present-day site.
 - **Media** — view available photos and videos, and open interactive 3D models where available.
-- **Real-time 3D generation** — our AI model finds the place and builds a real 3D model on demand using Sculta, taking about 2–3 minutes.
+- **Real-time 3D model** — our AI model first searches the internet for an existing 3D model of the place. If it cannot find one, it switches to generation mode and builds a real 3D model on demand using Sculta, taking about 2–3 minutes.
 - **Narrated stories** — request spoken stories and choose English, Hindi, or Marathi.
 - **Heritage Facts** — ask the AI guide questions about places and heritage topics.
 
