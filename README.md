@@ -45,7 +45,9 @@ The goal is to help more people notice, understand, and pass along Maharashtra�
 
 The app combines a bundled heritage dataset with a backend service. The bundled data provides place details and content that can be shown immediately; the app also requests the latest site list from the service and merges it with richer local place content. Other online features include facts, stories, contributions, and 3D model resolution. Some content therefore needs an internet connection. Nearby discovery and map location features also need location permission.
 
-The backend base URL can be overridden at build or run time with Flutter’s `API_BASE_URL` compile-time setting. The current default is defined in `lib/core/api/api_client.dart`.
+`API_BASE_URL` selects the Serverpod backend for places, facts, stories and contributions. `VIEW_3D_BASE_URL` selects the Python FastAPI service for the 3D viewer. Both values are Flutter build settings.
+
+The viewer sends the site's original MongoDB ID to `/view-3d/ws?id=…`. FastAPI can return a Sketchfab embed, a saved GLB, or progress while the laptop generates a model. If the socket disconnects, the app checks `GET /view-3d` on the same host. If a Cloudinary file fails to load, the viewer tries the saved file from FastAPI when available.
 
 ## Technology
 
@@ -53,7 +55,7 @@ The backend base URL can be overridden at build or run time with Flutter’s `AP
 - MapLibre for map views
 - `video_player` for bundled hero and 3D-loading videos
 - Platform WebViews and browser views for supported embedded 3D models and story media
-- A JSON/HTTP backend for site data, AI facts, narrated stories, contributions, and 3D model requests
+- Serverpod's generated Dart client and a FastAPI WebSocket for 3D models
 
 ## Project layout
 
@@ -63,6 +65,8 @@ lib/
   features/   home, map, stories, facts, nearby discovery, and contributions
 assets/       images, icons, fonts, and optimized bundled videos
 docs/         bundled heritage-site data and splash image
+maharashtra_heritage/
+              Serverpod backend and generated Dart client
 android/      Android host project
 ios/          iOS host project
 web/          Web host project
@@ -73,6 +77,7 @@ web/          Web host project
 ### Requirements
 
 - Flutter SDK compatible with the Dart SDK constraint in `pubspec.yaml`
+- Serverpod backend and generated client in `maharashtra_heritage/`
 - An Android or iOS device/emulator, or a supported desktop/web target
 - Internet access for backend-backed features
 
@@ -83,16 +88,19 @@ flutter pub get
 flutter run
 ```
 
-To use a different backend URL:
+For an Android phone connected by USB, start FastAPI on port 8000 on the laptop. Fresh generation also requires the local OpenCode sidecar and Sculta. Forward only FastAPI to the phone, repeating the `adb reverse` command after reconnecting USB:
 
 ```bash
-flutter run --dart-define=API_BASE_URL=https://your-api.example
+adb reverse tcp:8000 tcp:8000
+flutter run --dart-define=API_BASE_URL=https://maharashtra-undiscover.api.serverpod.space/ \
+  --dart-define=VIEW_3D_BASE_URL=http://127.0.0.1:8000/
 ```
 
-Build a release APK for Android:
+For a standalone installation, use a reachable HTTPS FastAPI base URL with WebSocket upgrades enabled. The client derives `wss://` automatically. Keep the generation sidecar private.
 
 ```bash
-flutter build apk --release
+flutter build apk --release --dart-define=API_BASE_URL=https://your-api.example/ \
+  --dart-define=VIEW_3D_BASE_URL=https://your-3d-service.example/
 ```
 
 To build an APK for a specific Android CPU architecture, pass Flutter’s `--target-platform` option, for example `--target-platform android-arm64`.

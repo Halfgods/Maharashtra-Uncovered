@@ -113,12 +113,12 @@ class _StoryAudioPlayerCardState extends State<StoryAudioPlayerCard> {
     });
     try {
       final player = _ensurePlayer();
-      final uri = HeritageRepository.instance.storyUri(
+      final url = await HeritageRepository.instance.storyUrl(
         widget.place,
         lang: _language,
         refresh: refresh,
       );
-      final duration = await player.setUrl(uri.toString());
+      final duration = await player.setUrl(url);
       await player.setSpeed(_speed);
       if (!mounted) return;
       setState(() {

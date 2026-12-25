@@ -1,0 +1,6 @@
+### Chatbot-style fact answer (port of GET /fact response).
+class: FactResult
+fields:
+  response: String
+  sourceLinks: List<String>
+  source: String

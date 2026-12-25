@@ -1,0 +1,18 @@
+### A user contribution (photo/video + experience text), auto-verified.
+class: Contribution
+table: contribution
+fields:
+  siteId: int
+  siteName: String
+  ### image | video
+  type: String
+  mediaUrl: String
+  mediaPublicId: String?
+  text: String
+  contributorName: String
+  contributorEmail: String
+  ### approved (all AI checks passed, no human review)
+  status: String
+  ### JSON-encoded verification check results.
+  checksJson: String?
+  createdAt: DateTime

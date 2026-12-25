@@ -160,21 +160,24 @@ class Model3DResult {
     this.type = 'unavailable',
     this.url,
     this.embedUrl,
+    this.fallbackUrl,
     this.detail,
     this.retryAfter = 15,
   });
 
   final String siteId;
 
-  /// `sketchfab`, `glb`, `generating` or `unavailable`.
+  /// `sketchfab`, `glb`, `generating`, `failed`, `unavailable` or `error`.
   final String type;
   final String? url;
   final String? embedUrl;
+  final String? fallbackUrl;
   final String? detail;
   final int retryAfter;
 
-  bool get isSketchfab => type == 'sketchfab' && (embedUrl ?? url) != null;
-  bool get isGlb => type == 'glb' && url != null;
+  bool get isSketchfab =>
+      type == 'sketchfab' && (embedUrl ?? url ?? '').trim().isNotEmpty;
+  bool get isGlb => type == 'glb' && (url ?? '').trim().isNotEmpty;
   bool get isGenerating => type == 'generating';
 
   factory Model3DResult.fromJson(Map<String, dynamic> json) => Model3DResult(
@@ -182,6 +185,7 @@ class Model3DResult {
     type: json['model_type'] as String? ?? 'unavailable',
     url: json['url'] as String?,
     embedUrl: json['embed_url'] as String?,
+    fallbackUrl: json['fallback_url'] as String?,
     detail: json['detail'] as String?,
     retryAfter: (json['retry_after'] as num?)?.toInt() ?? 15,
   );

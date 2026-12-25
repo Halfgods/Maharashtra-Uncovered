@@ -4,17 +4,31 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:maharashtra_heritage_client/maharashtra_heritage_client.dart'
+    as sp;
 import 'package:maharashtra_uncovered/core/api/api_client.dart';
 import 'package:maharashtra_uncovered/core/api/models.dart';
 
 ApiClient _client(MockClientHandler handler) =>
     ApiClient(httpClient: MockClient(handler), baseUrl: 'https://api.test');
 
+/// Reads one Serverpod endpoint argument from the JSON request body
+/// (args are sent as a plain JSON object).
+Object? _arg(http.Request request, String key) {
+  final decoded = jsonDecode(request.body);
+  if (decoded is Map<String, dynamic>) {
+    if (decoded.containsKey(key)) return decoded[key];
+    final data = decoded['data'];
+    if (data is Map<String, dynamic>) return data[key];
+  }
+  return null;
+}
+
 void main() {
-  test('parses health response', () async {
+  test('health is ok when the Serverpod places endpoint answers', () async {
     final api = _client((request) async {
-      expect(request.url.path, '/health');
-      return http.Response(jsonEncode({'status': 'ok', 'mongo': true}), 200);
+      expect(request.url.path, '/places/count');
+      return http.Response('73', 200);
     });
     final health = await api.health();
     expect(health.isHealthy, isTrue);
@@ -22,20 +36,21 @@ void main() {
 
   test('parses heritage sites including nullable fields', () async {
     final api = _client((request) async {
-      expect(request.url.path, '/');
+      expect(request.url.path, '/places/getAll');
       return http.Response(
         jsonEncode([
-          {
-            'name_of_heritage_site': 'Ajanta Caves',
-            'lat': 20.55,
-            'lon': 75.7,
-            'category': 'heritage',
-            'image_url': 'https://img/a.jpg',
-            'yt_video': 'https://youtu.be/x',
-            'past_img': null,
-            '3d_model': 'https://sketchfab.com/3d-models/ajanta-abc',
-            'id': 'abc123',
-          },
+          sp.HeritageSite(
+            id: 42,
+            mongoId: 'abc123',
+            name: 'Ajanta Caves',
+            lat: 20.55,
+            lon: 75.7,
+            category: 'heritage',
+            imageUrl: 'https://img/a.jpg',
+            ytVideo: 'https://youtu.be/x',
+            pastImg: null,
+            sketchfabModel: 'https://sketchfab.com/3d-models/ajanta-abc',
+          ).toJson(),
         ]),
         200,
       );
@@ -52,23 +67,21 @@ void main() {
 
   test('parses contributions and ignores internal/private fields', () async {
     final api = _client((request) async {
-      expect(request.url.path, '/contributions');
+      expect(request.url.path, '/contributions/listAll');
       return http.Response(
         jsonEncode([
-          {
-            'site_id': 'site1',
-            'site_name': 'Ajanta Caves',
-            'type': 'image',
-            'media_url': 'https://img/a.jpg',
-            'text': 'Great visit',
-            'contributor_name': 'Asha',
-            'contributor_email': 'asha@example.com',
-            'status': 'approved',
-            'user_location': {'lat': 20.0, 'lon': 75.0},
-            'checks': {'passed': true, 'failed': []},
-            'created_at': '2026-12-21T22:41:06.863000',
-            'id': 'c1',
-          },
+          sp.Contribution(
+            id: 9,
+            siteId: 42,
+            siteName: 'Ajanta Caves',
+            type: 'image',
+            mediaUrl: 'https://img/a.jpg',
+            text: 'Great visit',
+            contributorName: 'Asha',
+            contributorEmail: '',
+            status: 'approved',
+            createdAt: DateTime.parse('2026-12-21T22:41:06.863000'),
+          ).toJson(),
         ]),
         200,
       );
@@ -77,24 +90,26 @@ void main() {
     expect(items, hasLength(1));
     expect(items.first.contributorName, 'Asha');
     expect(items.first.siteName, 'Ajanta Caves');
-    expect(items.first.userLocation?.lat, 20.0);
+    expect(items.first.userLocation, isNull);
     expect(items.first.isApproved, isTrue);
   });
 
   test('fetches and parses fact response', () async {
-    late Uri captured;
     final api = _client((request) async {
-      captured = request.url;
-      expect(request.url.path, '/fact');
+      expect(request.url.path, '/fact/answer');
+      expect(_arg(request, 'query'), 'Harishchandragad Fort');
+      expect(_arg(request, 'lang'), 'mr');
       return http.Response(
-        jsonEncode({
-          'response': 'Harishchandragad Fort is a hill fort.',
-          'source_link': [
-            'https://en.wikipedia.org/wiki/Harishchandragad',
-            'https://giritvaa.com/story',
-          ],
-          'source': 'ai model',
-        }),
+        jsonEncode(
+          sp.FactResult(
+            response: 'Harishchandragad Fort is a hill fort.',
+            sourceLinks: [
+              'https://en.wikipedia.org/wiki/Harishchandragad',
+              'https://giritvaa.com/story',
+            ],
+            source: 'ai model',
+          ).toJson(),
+        ),
         200,
       );
     });
@@ -102,56 +117,71 @@ void main() {
       query: 'Harishchandragad Fort',
       lang: 'mr',
     );
-    expect(captured.queryParameters['query'], 'Harishchandragad Fort');
-    expect(captured.queryParameters['lang'], 'mr');
     expect(fact.response, contains('hill fort'));
     expect(fact.sourceLinks, hasLength(2));
     expect(fact.source, 'ai model');
   });
 
-  test('builds story audio URI with query params', () {
-    final api = _client((_) async => http.Response('', 200));
-    final uri = api.storyUri(
+  test('fetchStoryUrl resolves the audio URL for a site', () async {
+    final api = _client((request) async {
+      expect(request.url.path, '/stories/getStory');
+      expect(_arg(request, 'siteId'), 42);
+      expect(_arg(request, 'lang'), 'mr');
+      expect(_arg(request, 'refresh'), isTrue);
+      return http.Response(
+        jsonEncode(
+          sp.StoryResult(
+            siteId: 42,
+            siteName: 'Ajanta Caves',
+            lang: 'mr',
+            audioUrl: 'https://storage.example/ajanta-mr.mp3',
+          ).toJson(),
+        ),
+        200,
+      );
+    });
+    final url = await api.fetchStoryUrl(
+      id: '42',
       name: 'Ajanta Caves',
-      id: 'abc',
       lang: 'mr',
-      voice: 'meera',
       refresh: true,
     );
-    expect(uri.path, '/stories');
-    expect(uri.queryParameters['name'], 'Ajanta Caves');
-    expect(uri.queryParameters['id'], 'abc');
-    expect(uri.queryParameters['lang'], 'mr');
-    expect(uri.queryParameters['voice'], 'meera');
-    expect(uri.queryParameters['refresh'], 'true');
+    expect(url, 'https://storage.example/ajanta-mr.mp3');
   });
 
-  test('submits multipart contribution and parses created item', () async {
+  test('submits contribution and parses created item', () async {
     late http.Request captured;
     var lastSent = 0;
     var totalBytes = 0;
     final api = _client((request) async {
       captured = request;
       return http.Response(
-        jsonEncode({
-          'id': 'new1',
-          'site_id': 'site1',
-          'site_name': 'Ajanta Caves',
-          'type': 'image',
-          'media_url': 'https://img/new.jpg',
-          'text': 'My experience',
-          'contributor_name': 'Asha',
-          'status': 'approved',
-          'created_at': '2026-12-22T10:00:00',
-        }),
-        201,
+        jsonEncode(
+          sp.ContributionResult(
+            passed: true,
+            contribution: sp.Contribution(
+              id: 77,
+              siteId: 1,
+              siteName: 'Ajanta Caves',
+              type: 'image',
+              mediaUrl: 'https://storage.example/new.jpg',
+              text: 'My experience',
+              contributorName: 'Asha',
+              contributorEmail: 'asha@example.com',
+              status: 'approved',
+              createdAt: DateTime.parse('2026-12-22T10:00:00'),
+            ),
+            failedChecks: const [],
+          ).toJson(),
+        ),
+        200,
       );
     });
     final created = await api.submitContribution(
       contributorName: 'Asha',
       contributorEmail: 'asha@example.com',
       text: 'My experience',
-      siteId: 'site1',
+      siteId: '1',
       siteName: 'Ajanta Caves',
       fileName: 'photo.jpg',
       fileBytes: Uint8List.fromList([1, 2, 3]),
@@ -161,29 +191,26 @@ void main() {
       },
     );
 
-    expect(created.id, 'new1');
-    expect(totalBytes, greaterThan(0));
+    expect(created.id, '77');
+    expect(totalBytes, 3);
     expect(lastSent, totalBytes);
-    expect(captured.method, 'POST');
-    expect(captured.url.path, '/contributions');
-    expect(captured.headers['content-type'], startsWith('multipart/form-data'));
+    expect(captured.url.path, '/contributions/submit');
     expect(captured.body, contains('Asha'));
     expect(captured.body, contains('asha@example.com'));
     expect(captured.body, contains('photo.jpg'));
   });
 
-  test('throws ApiException with payload on 422 rejection', () async {
+  test('throws ApiException with failed checks on verification rejection', () async {
     final api = _client((request) async {
       return http.Response(
-        jsonEncode({
-          'detail': {
-            'checks': {
-              'failed': ['is_blurry'],
-              'passed': false,
-            },
-          },
-        }),
-        422,
+        jsonEncode(
+          sp.ContributionResult(
+            passed: false,
+            failedChecks: const ['is_blurry'],
+            detail: 'contribution failed AI verification and was removed',
+          ).toJson(),
+        ),
+        200,
       );
     });
     try {
@@ -191,13 +218,18 @@ void main() {
         contributorName: 'Asha',
         contributorEmail: 'asha@example.com',
         text: 'My experience',
+        siteId: '1',
         fileName: 'photo.jpg',
         fileBytes: Uint8List.fromList([1]),
       );
       fail('Expected ApiException');
     } on ApiException catch (error) {
-      expect(error.statusCode, 422);
+      expect(error.message, contains('verification'));
       expect(error.payload, isA<Map>());
+      expect(
+        (error.payload as Map)['failed_checks'],
+        contains('is_blurry'),
+      );
     }
   });
 }

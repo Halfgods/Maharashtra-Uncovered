@@ -1,0 +1,14 @@
+### 3D model flag payload (port of GET /view-3d + WS events).
+class: View3dResult
+fields:
+  siteId: int
+  siteName: String
+  ### sketchfab | glb | generating | failed | unavailable | error
+  modelType: String
+  url: String?
+  embedUrl: String?
+  format: String?
+  jobId: int?
+  retryAfter: int?
+  detail: String?
+  event: String?

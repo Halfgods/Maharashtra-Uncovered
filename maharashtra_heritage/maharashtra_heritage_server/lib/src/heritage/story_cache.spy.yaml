@@ -1,0 +1,10 @@
+### Cached generated story audio per site + language.
+class: StoryCache
+table: story_cache
+fields:
+  siteId: int
+  lang: String
+  audioUrl: String
+  text: String?
+  engine: String?
+  createdAt: DateTime

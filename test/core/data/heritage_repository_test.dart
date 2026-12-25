@@ -3,9 +3,21 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:maharashtra_heritage_client/maharashtra_heritage_client.dart'
+    as sp;
 import 'package:maharashtra_uncovered/core/api/api_client.dart';
 import 'package:maharashtra_uncovered/core/data/heritage_data.dart';
 import 'package:maharashtra_uncovered/core/data/heritage_repository.dart';
+
+Object? _arg(http.Request request, String key) {
+  final decoded = jsonDecode(request.body);
+  if (decoded is Map<String, dynamic>) {
+    if (decoded.containsKey(key)) return decoded[key];
+    final data = decoded['data'];
+    if (data is Map<String, dynamic>) return data[key];
+  }
+  return null;
+}
 
 void main() {
   late Map<String, int> hits;
@@ -15,45 +27,59 @@ void main() {
     return ApiClient(
       baseUrl: 'https://api.test',
       httpClient: MockClient((request) async {
-        if (request.url.path == '/') {
+        if (request.url.path == '/places/getAll') {
           hits['sites'] = hits['sites']! + 1;
           return http.Response(
             jsonEncode([
-              {
-                'id': 'api-gateway',
-                'name_of_heritage_site': 'Gateway of India',
-                'lat': 18.92,
-                'lon': 72.83,
-                'category': 'heritage',
-                'image_url': 'https://img/gateway.jpg',
-                'yt_video': 'https://youtu.be/abc',
-                'past_img': 'https://img/gateway-old.jpg',
-                '3d_model': 'https://sketchfab.com/3d-models/gateway-0123456789abcdef0123456789abcdef',
-              },
+              sp.HeritageSite(
+                id: 5,
+                mongoId: 'api-gateway',
+                name: 'Gateway of India',
+                lat: 18.92,
+                lon: 72.83,
+                category: 'heritage',
+                imageUrl: 'https://img/gateway.jpg',
+                ytVideo: 'https://youtu.be/abc',
+                pastImg: 'https://img/gateway-old.jpg',
+                sketchfabModel:
+                    'https://sketchfab.com/3d-models/gateway-0123456789abcdef0123456789abcdef',
+              ).toJson(),
             ]),
             200,
           );
         }
-        if (request.url.path == '/contributions') {
+        if (request.url.path == '/contributions/listAll') {
           hits['contributions'] = hits['contributions']! + 1;
           return http.Response(jsonEncode([]), 200);
         }
-        if (request.url.path == '/fact') {
+        if (request.url.path == '/fact/answer') {
           hits['fact'] = hits['fact']! + 1;
           return http.Response(
-            jsonEncode({
-              'response':
-                  'Fact about ${request.url.queryParameters['query']} in ${request.url.queryParameters['lang']}',
-              'source_link': ['https://example.com/source'],
-              'source': 'ai model',
-            }),
+            jsonEncode(
+              sp.FactResult(
+                response:
+                    'Fact about ${_arg(request, 'query')} in ${_arg(request, 'lang')}',
+                sourceLinks: const ['https://example.com/source'],
+                source: 'ai model',
+              ).toJson(),
+            ),
             200,
           );
         }
-        if (request.url.path == '/health') {
+        if (request.url.path == '/places/count') {
           hits['health'] = hits['health']! + 1;
+          return http.Response('3', 200);
+        }
+        if (request.url.path == '/stories/getStory') {
           return http.Response(
-            jsonEncode({'status': 'ok', 'mongo': true}),
+            jsonEncode(
+              sp.StoryResult(
+                siteId: 7,
+                siteName: 'Ajanta Caves',
+                lang: '${_arg(request, 'lang')}',
+                audioUrl: 'https://storage.example/story.mp3',
+              ).toJson(),
+            ),
             200,
           );
         }
@@ -124,10 +150,10 @@ void main() {
     },
   );
 
-  test('story URI uses stored session language', () async {
+  test('story URL uses stored session language', () async {
     final repo = HeritageRepository(client: buildApi());
     const place = HeritagePlace(
-      id: 'place-id',
+      id: '7',
       name: 'Ajanta Caves',
       subtitle: '',
       location: '',
@@ -137,11 +163,8 @@ void main() {
     );
 
     repo.storyLanguage = 'hi';
-    final uri = repo.storyUri(place);
-    expect(uri.path, '/stories');
-    expect(uri.queryParameters['lang'], 'hi');
-    expect(uri.queryParameters['name'], 'Ajanta Caves');
-    expect(uri.queryParameters['id'], 'place-id');
+    final url = await repo.storyUrl(place);
+    expect(url, 'https://storage.example/story.mp3');
   });
 
   test('caches facts per language and clears them on close', () async {

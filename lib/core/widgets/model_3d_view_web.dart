@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:convert';
 import 'dart:js_interop';
 import 'dart:ui_web' as ui_web;
 
@@ -8,10 +10,16 @@ import 'package:web/web.dart' as web;
 /// Renders [url] in an iframe via a Flutter web platform view. Sketchfab
 /// embeds load directly; generated `.glb` models load through model-viewer.
 class Model3DView extends StatefulWidget {
-  const Model3DView({super.key, required this.url, this.isGlb = false});
+  const Model3DView({
+    super.key,
+    required this.url,
+    this.isGlb = false,
+    required this.onError,
+  });
 
   final String url;
   final bool isGlb;
+  final VoidCallback onError;
 
   @override
   State<Model3DView> createState() => _Model3DViewState();
@@ -21,6 +29,9 @@ class _Model3DViewState extends State<Model3DView> {
   static int _nextViewType = 0;
   late final String _viewType = 'model-3d-view-${_nextViewType++}';
   bool _loading = true;
+  Timer? _timeout;
+  web.HTMLIFrameElement? _frame;
+  late final _messageListener = _onMessage.toJS;
 
   static String _glbHtml(String url) =>
       '''
@@ -34,12 +45,14 @@ class _Model3DViewState extends State<Model3DView> {
     --progress-bar-color:#F0C27B;--progress-mask:#1E1714;
     background:radial-gradient(circle at 50% 35%,#3A2A24,#1E1714)}
 </style></head><body>
-<model-viewer src="$url" camera-controls auto-rotate
+<model-viewer src="${htmlEscape.convert(url)}" camera-controls auto-rotate
   rotation-per-second="22deg" shadow-intensity="0.9" exposure="1"
   environment-image="neutral" alt="3D model"></model-viewer>
 <script>
   document.querySelector('model-viewer').addEventListener('load',
     () => window.parent.postMessage('model-3d-ready', '*'));
+  document.querySelector('model-viewer').addEventListener('error',
+    () => window.parent.postMessage('model-3d-error', '*'));
 </script>
 </body></html>
 ''';
@@ -48,7 +61,7 @@ class _Model3DViewState extends State<Model3DView> {
   void initState() {
     super.initState();
     ui_web.platformViewRegistry.registerViewFactory(_viewType, (_) {
-      final iframe = web.HTMLIFrameElement()
+      final iframe = _frame = web.HTMLIFrameElement()
         ..title = '3D model viewer'
         ..allowFullscreen = true
         ..style.border = 'none'
@@ -64,23 +77,36 @@ class _Model3DViewState extends State<Model3DView> {
       return iframe;
     });
     if (widget.isGlb) {
-      web.window.addEventListener('message', _onMessage.toJS);
+      web.window.addEventListener('message', _messageListener);
+      _timeout = Timer(const Duration(seconds: 45), widget.onError);
     }
   }
 
   void _onMessage(web.MessageEvent event) {
+    if (!mounted ||
+        !_loading ||
+        _frame == null ||
+        event.source != _frame!.contentWindow) {
+      return;
+    }
     final data = event.data;
-    if (data.isA<JSString>() &&
-        (data as JSString).toDart == 'model-3d-ready' &&
-        mounted) {
+    if (!data.isA<JSString>()) return;
+    final status = (data as JSString).toDart;
+    if (status == 'model-3d-ready') {
+      _timeout?.cancel();
       setState(() => _loading = false);
+    } else if (status == 'model-3d-error') {
+      _timeout?.cancel();
+      _loading = false;
+      widget.onError();
     }
   }
 
   @override
   void dispose() {
     if (widget.isGlb) {
-      web.window.removeEventListener('message', _onMessage.toJS);
+      _timeout?.cancel();
+      web.window.removeEventListener('message', _messageListener);
     }
     super.dispose();
   }
