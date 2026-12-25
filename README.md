@@ -105,6 +105,12 @@ flutter build apk --release --dart-define=API_BASE_URL=https://your-api.example/
 
 To build an APK for a specific Android CPU architecture, pass Flutter’s `--target-platform` option, for example `--target-platform android-arm64`.
 
+## Interactive 3D extra: Vasai Fort
+
+Try **Vasai Fort**, a browser-based 3D exploration game inspired by one of the heritage sites featured in the project. Walk or fly around the fort, visit its landmarks, or take the tour.
+
+Play it here: https://vasai-fort.agnidev.me
+
 ## Contributors
 
 - Justin
