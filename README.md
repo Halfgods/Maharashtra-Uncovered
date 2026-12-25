@@ -51,7 +51,9 @@ The goal is to help more people notice, understand, and pass along Maharashtra�
 
 The app combines a bundled heritage dataset with a backend service. The bundled data provides place details and content that can be shown immediately; the app also requests the latest site list from the service and merges it with richer local place content. Other online features include facts, stories, contributions, and 3D model resolution. Some content therefore needs an internet connection. Nearby discovery and map location features also need location permission.
 
-`API_BASE_URL` selects the Serverpod backend for places, facts, stories and contributions. `VIEW_3D_BASE_URL` selects the Python FastAPI service for the 3D viewer. Both values are Flutter build settings.
+`API_BASE_URL` selects the Serverpod backend for places, facts, stories, and contributions. `VIEW_3D_BASE_URL` selects the Python FastAPI service in `maharashtra_heritage_site/` for the 3D viewer. Both values are Flutter build settings.
+
+FastAPI is used alongside Serverpod because Serverpod did not have an OpenSDK package for the OpenCode + Sculta 3D generation workflow. Serverpod handles the app's main data backend, while FastAPI handles 3D viewing and on-demand 3D model generation (with the OpenCode sidecar).
 
 The viewer sends the site's original MongoDB ID to `/view-3d/ws?id=…`. FastAPI can return a Sketchfab embed, a saved GLB, or progress while the laptop generates a model. If the socket disconnects, the app checks `GET /view-3d` on the same host. If a Cloudinary file fails to load, the viewer tries the saved file from FastAPI when available.
 
@@ -61,7 +63,7 @@ The viewer sends the site's original MongoDB ID to `/view-3d/ws?id=…`. FastAPI
 - MapLibre for map views
 - `video_player` for bundled hero and 3D-loading videos
 - Platform WebViews and browser views for supported embedded 3D models and story media
-- Serverpod's generated Dart client and a FastAPI WebSocket for 3D models
+- Serverpod's generated Dart client for app data, and a Python FastAPI service for 3D viewing and generation
 
 ## 📁 Project layout
 
@@ -73,6 +75,8 @@ assets/       images, icons, fonts, and optimized bundled videos
 docs/         bundled heritage-site data and splash image
 maharashtra_heritage/
               Serverpod backend and generated Dart client
+maharashtra_heritage_site/
+              FastAPI backend for the 3D viewer, live 3D generation, and fallback API
 android/      Android host project
 ios/          iOS host project
 web/          Web host project
@@ -84,6 +88,7 @@ web/          Web host project
 
 - Flutter SDK compatible with the Dart SDK constraint in `pubspec.yaml`
 - Serverpod backend and generated client in `maharashtra_heritage/`
+- Python FastAPI backend in `maharashtra_heritage_site/` (for 3D viewing and generation)
 - An Android or iOS device/emulator, or a supported desktop/web target
 - Internet access for backend-backed features
 
@@ -92,6 +97,24 @@ web/          Web host project
 ```bash
 flutter pub get
 flutter run
+```
+
+To run the FastAPI service in `maharashtra_heritage_site/` for 3D viewing and generation:
+
+```bash
+cd maharashtra_heritage_site
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+cp main/.env.example main/.env   # fill in real values; never commit this file
+.venv/bin/uvicorn main.app.main:app --reload --port 8000
+```
+
+For live 3D generation, configure OpenCode and Sculta, then start the sidecar in another terminal:
+
+```bash
+cd maharashtra_heritage_site/sidecar
+npm install
+node opencode-sidecar.mjs
 ```
 
 For an Android phone connected by USB, start FastAPI on port 8000 on the laptop. Fresh generation also requires the local OpenCode sidecar and Sculta. Forward only FastAPI to the phone, repeating the `adb reverse` command after reconnecting USB:
