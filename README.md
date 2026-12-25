@@ -122,15 +122,10 @@ Companion builds and experiments from this project. Add a row below whenever you
 
 ### 🎮 Vasai Fort game clip
 
-The clip is in `docs/showcase/vasai-fort-game.mp4` — keep extra project clips in `docs/showcase/`, not `assets/` (which Flutter bundles into the app).
 
-<p align="center">
-  <video src="docs/showcase/vasai-fort-game.mp4" width="600" controls></video>
-</p>
 
-[▶ Watch the Vasai Fort game clip](docs/showcase/vasai-fort-game.mp4) &nbsp; · &nbsp; [Play Vasai Fort](https://vasai-fort.agnidev.me/)
+https://github.com/user-attachments/assets/4df8a935-02f7-4748-82e0-af891186eec6
 
-*GitHub hides inline `<video>` tags, so the watch link above is the reliable preview there; add an animated GIF at `docs/showcase/vasai-fort-game.gif` if you want it to play automatically in the README.*
 
 ## 👥 Contributors
 
