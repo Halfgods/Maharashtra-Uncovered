@@ -1,0 +1,28 @@
+# Render Blueprint — apply from the Render dashboard (New -> Blueprint,
+# select this repo). Fill the sync:false env vars with the values from
+# main/.env locally; never commit real secrets.
+services:
+  - type: web
+    name: maharashtra-heritage-api
+    runtime: python
+    region: singapore
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: GNANI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      # Optional: SMTP_USERNAME, SMTP_PASSWORD, SMTP_HOST, SMTP_PORT, SMTP_FROM
+      # Generation (OpenCode+Sculta) is NOT available on Render; the API only
+      # serves Sketchfab models and previously generated GLBs there.

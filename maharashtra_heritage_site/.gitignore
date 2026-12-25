@@ -1,0 +1,19 @@
+# venv at project root (bin/, lib/, include/ are the venv, not source)
+bin/
+include/
+lib/
+lib64
+pyvenv.cfg
+
+# secrets / local env
+.env
+main/.env
+.env.*
+!.env.example
+!main/.env.example
+
+# generated media + python caches
+main/generated/
+sidecar/node_modules/
+__pycache__/
+*.py[cod]
