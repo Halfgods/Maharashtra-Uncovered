@@ -1,12 +1,18 @@
 <p align="center">
-  <img src="assets/images/maharashtra_uncovered_readme.png" alt="Maharashtra Uncovered — heritage stories and places from Maharashtra" width="480">
+  <img src="assets/images/maharashtra_uncovered_readme.png" alt="Maharashtra Uncovered — heritage stories and places from Maharashtra" width="400">
 </p>
 
-# Maharashtra Uncovered
+<h1 align="center">Maharashtra Uncovered</h1>
 
-Maharashtra Uncovered is a Flutter app for discovering the history, culture, and living heritage of Maharashtra. It brings place guides, maps, timelines, multimedia stories, and community contributions together so people can learn about well-known landmarks and lesser-known local places in one place.
+<p align="center"><em>Discover the stories, places, and living heritage of Maharashtra.</em></p>
 
-## Why we are building it
+Maharashtra Uncovered is a Flutter app for discovering Maharashtra’s history, culture, and living heritage. Place guides, maps, timelines, multimedia stories, and community contributions help people learn about well-known landmarks and lesser-known local places.
+
+<p align="center">🧭 Explore nearby &nbsp; · &nbsp; 📜 Learn the stories &nbsp; · &nbsp; 🤝 Share what you find</p>
+
+---
+
+## 🏛️ Why we are building it
 
 Heritage information is often scattered across websites, guidebooks, and local knowledge. That makes it harder for residents and visitors to find the stories behind the places around them. Maharashtra Uncovered aims to make that information easier to discover and share:
 
@@ -18,16 +24,16 @@ Heritage information is often scattered across websites, guidebooks, and local k
 
 The goal is to help more people notice, understand, and pass along Maharashtra’s heritage—not only read about it after a visit.
 
-## What is in the app
+## ✨ What is in the app
 
-### Discover
+### 🧭 Discover
 
 - **Home** — featured heritage content, a search entry point, and shortcuts to nearby discoveries and place lists.
 - **Place directory** — browse and search sites, with categories such as forts, temples, culture, and heritage.
 - **Hidden Around You** — find nearby places using the device location, with distance and location-aware discovery.
 - **Map** — explore sites geographically, switch between 2D and 3D map views, and open place details from map markers.
 
-### Learn about a place
+### 📜 Learn about a place
 
 - **Place stories** — descriptions, historical facts, and timelines for supported sites.
 - **Then and now** — compare historical context with the present-day site.
@@ -35,13 +41,13 @@ The goal is to help more people notice, understand, and pass along Maharashtra�
 - **Narrated stories** — request spoken stories and choose English, Hindi, or Marathi.
 - **Heritage Facts** — ask the AI guide questions about places and heritage topics.
 
-### Share and participate
+### 🤝 Share and participate
 
 - **Contribute** — submit a place experience with a photo or short video.
 - **Visitor Voices** — browse community contributions from other visitors.
 - **Profile** — set a display name used in the app and alongside contributions.
 
-## How information is provided
+## 🗂️ How information is provided
 
 The app combines a bundled heritage dataset with a backend service. The bundled data provides place details and content that can be shown immediately; the app also requests the latest site list from the service and merges it with richer local place content. Other online features include facts, stories, contributions, and 3D model resolution. Some content therefore needs an internet connection. Nearby discovery and map location features also need location permission.
 
@@ -49,7 +55,7 @@ The app combines a bundled heritage dataset with a backend service. The bundled 
 
 The viewer sends the site's original MongoDB ID to `/view-3d/ws?id=…`. FastAPI can return a Sketchfab embed, a saved GLB, or progress while the laptop generates a model. If the socket disconnects, the app checks `GET /view-3d` on the same host. If a Cloudinary file fails to load, the viewer tries the saved file from FastAPI when available.
 
-## Technology
+## 🛠️ Technology
 
 - Flutter and Dart
 - MapLibre for map views
@@ -57,7 +63,7 @@ The viewer sends the site's original MongoDB ID to `/view-3d/ws?id=…`. FastAPI
 - Platform WebViews and browser views for supported embedded 3D models and story media
 - Serverpod's generated Dart client and a FastAPI WebSocket for 3D models
 
-## Project layout
+## 📁 Project layout
 
 ```text
 lib/
@@ -72,7 +78,7 @@ ios/          iOS host project
 web/          Web host project
 ```
 
-## Run locally
+## 🚀 Run locally
 
 ### Requirements
 
@@ -105,13 +111,28 @@ flutter build apk --release --dart-define=API_BASE_URL=https://your-api.example/
 
 To build an APK for a specific Android CPU architecture, pass Flutter’s `--target-platform` option, for example `--target-platform android-arm64`.
 
-## Interactive 3D extra: Vasai Fort
+## 🔗 Beyond the app — extra projects
 
-Try **Vasai Fort**, a browser-based 3D exploration game inspired by one of the heritage sites featured in the project. Walk or fly around the fort, visit its landmarks, or take the tour.
+Companion builds and experiments from this project. Add a row below whenever you ship another one.
 
-Play it here: https://vasai-fort.agnidev.me
+| Project | What it is | Link |
+| --- | --- | --- |
+| **Beyond Maps** | A living heritage atlas of Fort, Kala Ghoda, and Colaba in Mumbai with archival photos, audio stories, and community memories in English, Hindi, and Marathi. | [ps3.agnidev.me](https://ps3.agnidev.me/) |
+| **Vasai Fort — 3D Reconstruction** | A browser-based 3D exploration game of Vasai Fort with walk, fly, and tour modes. | [vasai-fort.agnidev.me](https://vasai-fort.agnidev.me/) |
 
-## Contributors
+### 🎮 Vasai Fort game clip
+
+The clip is in `docs/showcase/vasai-fort-game.mp4` — keep extra project clips in `docs/showcase/`, not `assets/` (which Flutter bundles into the app).
+
+<p align="center">
+  <video src="docs/showcase/vasai-fort-game.mp4" width="600" controls></video>
+</p>
+
+[▶ Watch the Vasai Fort game clip](docs/showcase/vasai-fort-game.mp4) &nbsp; · &nbsp; [Play Vasai Fort](https://vasai-fort.agnidev.me/)
+
+*GitHub hides inline `<video>` tags, so the watch link above is the reliable preview there; add an animated GIF at `docs/showcase/vasai-fort-game.gif` if you want it to play automatically in the README.*
+
+## 👥 Contributors
 
 - Justin
 - Bhavesh
