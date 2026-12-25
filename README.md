@@ -9,6 +9,7 @@
 Maharashtra Uncovered is a Flutter app for discovering Maharashtra’s history, culture, and living heritage. Place guides, maps, timelines, multimedia stories, and community contributions help people learn about well-known landmarks and lesser-known local places.
 
 <p align="center">🧭 Explore nearby &nbsp; · &nbsp; 📜 Learn the stories &nbsp; · &nbsp; 🤝 Share what you find</p>
+|[Demo Video](https://drive.google.com/file/d/19LxrfeOKsUIEeb162I713PnPgJqvRzRH/view?usp=drivesdk) |
 
 ---
 
